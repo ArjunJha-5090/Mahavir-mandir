@@ -7,6 +7,7 @@ import ServicesGrid from "@/components/ServicesGrid";
 import SanctumHistory from "@/components/SanctumHistory";
 import ActivityCards from "@/components/ActivityCards";
 import NoticeBoard from "@/components/NoticeBoard";
+import PhilanthropyWork from "@/components/PhilanthropyWork";
 import HealthInstitutesSection from "@/components/HealthInstitutesSection";
 import TrustCommittee from "@/components/TrustCommittee";
 import Footer from "@/components/Footer";
@@ -56,6 +57,9 @@ export default function Home() {
 
       {/* Notice Board & Daily Schedule */}
       <NoticeBoard />
+
+      {/* Philanthropy Work (जनकल्याणकारी कार्य) */}
+      <PhilanthropyWork />
 
       {/* Health Institutes Section */}
       <HealthInstitutesSection />

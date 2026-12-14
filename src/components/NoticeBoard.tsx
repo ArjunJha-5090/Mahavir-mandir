@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Sun, BookOpen, Utensils, Sunset, Moon, BedDouble, Coffee, FileText, Megaphone, Bell, User, Store } from "lucide-react";
@@ -7,37 +9,43 @@ import { ChevronLeft, ChevronRight, Sun, BookOpen, Utensils, Sunset, Moon, BedDo
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
 
 const dailyEvents = [
-  { icon: Sun,       label: "Temple Opening Time",   time: "05:00 AM daily" },
-  { icon: Bell,      label: "Morning Aarti",          time: "05:00 AM daily" },
-  { icon: BookOpen,  label: "Bhog Aarti",             time: "Daily at 11:00 AM" },
-  { icon: Sunset,    label: "Afternoon Aarti",        time: "Every day after 4:00 p.m." },
-  { icon: Moon,      label: "Evening Aarti",          time: "Every day after 08:00 PM" },
-  { icon: BedDouble, label: "Shayan Aarti",           time: "Every day after 10:30 PM" },
-  { icon: Utensils,  label: "Daridranarayan Bhoj",    time: "Every day after 12:00 noon & 08:00 PM" },
+  { icon: Sun,       label: "Temple Opening Time", labelHi: "मन्दिर खुलने का समय", time: "05:00 AM daily", timeHi: "प्रतिदिन प्रातः 05:00 बजे" },
+  { icon: Bell,      label: "Mangla Aarti",        labelHi: "मंगला आरती",          time: "05:00 AM daily", timeHi: "प्रतिदिन प्रातः 05:00 बजे" },
+  { icon: BookOpen,  label: "Bhog Aarti",          labelHi: "भोग आरती",            time: "Daily at 11:00 AM", timeHi: "प्रतिदिन दोपहर 11:00 बजे" },
+  { icon: Sunset,    label: "Afternoon Aarti",     labelHi: "अपराह्न आरती",         time: "Every day after 4:00 p.m.", timeHi: "प्रतिदिन अपराह्न 4:00 बजे के बाद" },
+  { icon: Moon,      label: "Sandhya Aarti",       labelHi: "संध्या आरती",          time: "Daily at 07:30 PM", timeHi: "प्रतिदिन सायं 07:30 बजे" },
+  { icon: BedDouble, label: "Shayan Aarti",        labelHi: "शयन आरती",            time: "Every day after 10:30 PM", timeHi: "प्रतिदिन रात्रि 10:30 बजे के बाद" },
+  { icon: Utensils,  label: "Daridranarayan Bhoj", labelHi: "दरिद्रनारायण भोज",      time: "Every day after 12:00 noon & 08:00 PM", timeHi: "प्रतिदिन दोपहर 12:00 बजे एवं रात्रि 08:00 बजे के बाद" },
 ];
 
 const tenders = [
-  { id: 1, lastDate: "30-Oct-2026" },
-  { id: 2, lastDate: "15-Nov-2026" },
-  { id: 3, lastDate: "25-Nov-2026" },
-  { id: 4, lastDate: "05-December-2026" },
+  { id: 1, lastDate: "30-Oct-2026", lastDateHi: "30 अक्टूबर 2026" },
+  { id: 2, lastDate: "15-Nov-2026", lastDateHi: "15 नवम्बर 2026" },
+  { id: 3, lastDate: "25-Nov-2026", lastDateHi: "25 नवम्बर 2026" },
+  { id: 4, lastDate: "05-December-2026", lastDateHi: "05 दिसम्बर 2026" },
 ];
 
 const notices = [
   {
     icon: User,
     text: "Applications are invited for appointment of qualified priests in the rituals division of Shri Mahavir Mandir, Patna.",
+    textHi: "श्री महावीर मन्दिर, पटना के अनुष्ठान प्रभाग में योग्य पुजारियों की नियुक्ति हेतु आवेदन आमन्त्रित हैं।",
     date: "Posted: 24-Aug-2025",
+    dateHi: "प्रकाशित: 24 अगस्त 2025",
   },
   {
     icon: Bell,
     text: "Admission process starts for session 2026 in Mahavir Mandir, Veda Vidyalaya.",
+    textHi: "महावीर मन्दिर वेद विद्यालय में सत्र 2026 के लिए प्रवेश प्रक्रिया आरम्भ।",
     date: "Issued on: 26-Jan-2026",
+    dateHi: "जारी: 26 जनवरी 2026",
   },
   {
     icon: Store,
     text: "The famous 'Pooja Samagri Store' located near Mahavir Mandir invites applications for the post of 'Store Assistant'.",
+    textHi: "महावीर मन्दिर के पास स्थित प्रसिद्ध 'पूजा सामग्री भण्डार' में 'स्टोर सहायक' पद के लिए आवेदन आमन्त्रित हैं।",
     date: "Posted: 17-June-2026",
+    dateHi: "प्रकाशित: 17 जून 2026",
   },
 ];
 
@@ -84,11 +92,12 @@ function PanelCard({
 /* ─── DAILY EVENTS PANEL ────────────────────────────────────────────────────── */
 
 function DailyEventsPanel() {
+  const { t } = useLang();
   return (
     <PanelCard
       headerBg="bg-[#c96a12]"
-      headerText="DAILY"
-      headerSub="EVENTS"
+      headerText={t("DAILY", "दैनिक")}
+      headerSub={t("EVENTS", "कार्यक्रम")}
       HeaderIcon={({ className, strokeWidth }: { className?: string; strokeWidth?: number }) => (
         <svg className={className} viewBox="0 0 40 40" fill="none">
           <text x="50%" y="55%" dominantBaseline="middle" textAnchor="middle" fontSize="28" fill="currentColor">ॐ</text>
@@ -103,9 +112,9 @@ function DailyEventsPanel() {
               <Icon className="w-4 h-4 text-[#c96a12]" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <p className="text-[#2a1e17] font-semibold text-sm leading-snug">{ev.label}</p>
+              <p className="text-[#2a1e17] font-semibold text-sm leading-snug">{t(ev.label, ev.labelHi)}</p>
               <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-[#c96a12] text-[11px] font-bold">
-                {ev.time}
+                {t(ev.time, ev.timeHi)}
               </span>
             </div>
           </div>
@@ -118,15 +127,16 @@ function DailyEventsPanel() {
 /* ─── TENDERS PANEL ─────────────────────────────────────────────────────────── */
 
 function TendersPanel() {
+  const { t } = useLang();
   return (
     <PanelCard
       headerBg="bg-[#7a1a0f]"
-      headerText="Tenders"
+      headerText={t("Tenders", "निविदाएँ")}
       HeaderIcon={FileText}
     >
-      {tenders.map((t) => (
+      {tenders.map((tender) => (
         <div
-          key={t.id}
+          key={tender.id}
           className="flex items-center gap-3 py-3 border-b border-amber-100/80 last:border-0 group cursor-pointer hover:bg-amber-50/60 rounded-lg px-2 -mx-2 transition-colors"
         >
           {/* PDF icon */}
@@ -139,7 +149,7 @@ function TendersPanel() {
           <div className="min-w-0 flex-1">
             <p className="text-[#2a1e17]/40 text-xs mb-1">……</p>
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-[#c96a12] text-[11px] font-bold">
-              Last Date: {t.lastDate}
+              {t("Last Date:", "अन्तिम तिथि:")} {t(tender.lastDate, tender.lastDateHi)}
             </span>
           </div>
         </div>
@@ -151,11 +161,12 @@ function TendersPanel() {
 /* ─── RECRUITMENT / NOTICE PANEL ────────────────────────────────────────────── */
 
 function RecruitmentPanel() {
+  const { t } = useLang();
   return (
     <PanelCard
       headerBg="bg-[#c96a12]"
-      headerText="RECRUITMENT"
-      headerSub="/ NOTICE"
+      headerText={t("RECRUITMENT", "भर्ती")}
+      headerSub={t("/ NOTICE", "/ सूचना")}
       HeaderIcon={Megaphone}
     >
       {notices.map((n, i) => {
@@ -166,9 +177,9 @@ function RecruitmentPanel() {
               <Icon className="w-4 h-4 text-[#7a1a0f]" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <p className="text-[#2a1e17] text-sm leading-snug font-medium">{n.text}</p>
+              <p className="text-[#2a1e17] text-sm leading-snug font-medium">{t(n.text, n.textHi)}</p>
               <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-[#c96a12] text-[11px] font-bold">
-                {n.date}
+                {t(n.date, n.dateHi)}
               </span>
             </div>
           </div>
@@ -189,6 +200,7 @@ const PANELS = [
 export default function NoticeBoard() {
   const [activeTab, setActiveTab] = useState(0);
   const dragStart = useRef<number | null>(null);
+  const { t } = useLang();
 
   function prev() { setActiveTab((p) => (p + PANELS.length - 1) % PANELS.length); }
   function next() { setActiveTab((p) => (p + 1) % PANELS.length); }
@@ -201,7 +213,7 @@ export default function NoticeBoard() {
     dragStart.current = null;
   }
 
-  const TAB_LABELS = ["Daily Events", "Tenders", "Recruitment"];
+  const TAB_LABELS = [t("Daily Events", "दैनिक कार्यक्रम"), t("Tenders", "निविदाएँ"), t("Recruitment", "भर्ती")];
 
   return (
     <section id="notice-board" className="relative py-16 sm:py-24 bg-[#faf7f2] overflow-hidden">
@@ -218,12 +230,12 @@ export default function NoticeBoard() {
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="block w-8 h-px bg-amber-400" />
             <span className="text-[#8b1e0f] text-xs font-bold uppercase tracking-[0.2em]">
-              Latest Updates
+              {t("Latest Updates", "नवीनतम सूचनाएँ")}
             </span>
             <span className="block w-8 h-px bg-amber-400" />
           </div>
           <h2 className="font-serif-title text-3xl sm:text-4xl md:text-5xl font-bold text-[#2a1e17]">
-            Notice Board &amp; Daily Schedule
+            {t("Notice Board & Daily Schedule", "सूचना पट्ट एवं दैनिक कार्यक्रम")}
           </h2>
           <div className="mt-4 flex items-center justify-center gap-3">
             <div className="h-0.5 w-20 bg-gradient-to-r from-transparent to-[#c96a12]" />
@@ -283,7 +295,7 @@ export default function NoticeBoard() {
           <div className="flex items-center justify-center gap-4 mt-4">
             <button
               onClick={prev}
-              aria-label="Previous panel"
+              aria-label={t("Previous panel", "पिछला")}
               className="w-10 h-10 rounded-full bg-white border border-amber-300/60 shadow flex items-center justify-center text-[#c96a12] hover:bg-amber-50 active:scale-90 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -301,7 +313,7 @@ export default function NoticeBoard() {
             </div>
             <button
               onClick={next}
-              aria-label="Next panel"
+              aria-label={t("Next panel", "अगला")}
               className="w-10 h-10 rounded-full bg-white border border-amber-300/60 shadow flex items-center justify-center text-[#c96a12] hover:bg-amber-50 active:scale-90 transition-all cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />

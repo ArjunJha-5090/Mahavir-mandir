@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useEffect, useState } from "react";
 import { getRituals, createBooking, Ritual, BookingPayload } from "@/lib/api";
 import {
@@ -15,8 +17,13 @@ import {
   Filter,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import { categoryHi, ritualNameHi, ritualNoteHi } from "@/lib/ritual-hi";
 
 export default function RitualsPageContent() {
+  const { t, lang } = useLang();
+  const catLabel = (c: string) => (lang === "hi" ? categoryHi[c] ?? c : c);
+  const ritualName = (r: Ritual) => (lang === "hi" ? ritualNameHi[r.name] ?? r.name : r.name);
+  const ritualNote = (note: string) => (lang === "hi" ? ritualNoteHi[note] ?? note : note);
   const [rituals, setRituals] = useState<Ritual[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -57,10 +64,16 @@ export default function RitualsPageContent() {
       selectedCategory === "All" || ritual.category === selectedCategory;
     const matchesType =
       selectedBookingType === "all" || ritual.booking_type === selectedBookingType;
-    const matchesSearch =
-      ritual.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ritual.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (ritual.price_note && ritual.price_note.toLowerCase().includes(searchQuery.toLowerCase()));
+    const q = searchQuery.toLowerCase();
+    const haystack = [
+      ritual.name,
+      ritual.category,
+      ritual.price_note ?? "",
+      ritualNameHi[ritual.name] ?? "",
+      categoryHi[ritual.category] ?? "",
+      ritual.price_note ? ritualNoteHi[ritual.price_note] ?? "" : "",
+    ];
+    const matchesSearch = haystack.some((h) => h.toLowerCase().includes(q));
 
     return matchesCategory && matchesType && matchesSearch;
   });
@@ -115,7 +128,10 @@ export default function RitualsPageContent() {
       const generatedToken = "MPT-RITUAL-" + Math.floor(10000 + Math.random() * 90000);
       setBookingResponse({
         success: true,
-        message: res.message || "Booking request sent!",
+        message: t(
+          res.message || "Booking request sent!",
+          "बुकिंग अनुरोध भेज दिया गया है! मन्दिर प्रतिनिधि शीघ्र ही आपसे सम्पर्क करेंगे।"
+        ),
         tokenId: generatedToken,
       });
 
@@ -131,7 +147,10 @@ export default function RitualsPageContent() {
     } else {
       setBookingResponse({
         success: false,
-        message: res.message || "Failed to submit booking request.",
+        message: t(
+          res.message || "Failed to submit booking request.",
+          "बुकिंग अनुरोध भेजा नहीं जा सका। कृपया पुनः प्रयास करें।"
+        ),
       });
     }
   };
@@ -156,13 +175,19 @@ export default function RitualsPageContent() {
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Mahavir Mandir Sacred Offerings</span>
+            <span>{t("Mahavir Mandir Sacred Offerings", "महावीर मन्दिर के पावन अर्पण")}</span>
           </div>
           <h1 className="font-serif-title text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Rituals & Offerings <span className="block text-amber-300 font-normal text-2xl sm:text-4xl mt-1">(पूजा, अनुष्ठान एवं सेवाएँ)</span>
+            {t("Rituals & Offerings", "पूजा, अनुष्ठान एवं सेवाएँ")}
+            {lang === "en" && (
+              <span className="block text-amber-300 font-normal text-2xl sm:text-4xl mt-1">(पूजा, अनुष्ठान एवं सेवाएँ)</span>
+            )}
           </h1>
           <p className="text-amber-100/90 text-sm sm:text-base leading-relaxed max-w-2xl font-light">
-            Explore authentic Vedic rituals, archana, vehicle puja, and astrological consultation services performed by qualified priests at Shree Mahavir Mandir Patna.
+            {t(
+              "Explore authentic Vedic rituals, archana, vehicle puja, and astrological consultation services performed by qualified priests at Shri Mahavir Mandir Patna.",
+              "श्री महावीर मन्दिर पटना में योग्य पुरोहितों द्वारा सम्पन्न प्रामाणिक वैदिक अनुष्ठान, अर्चना, वाहन पूजा एवं ज्योतिष परामर्श सेवाएँ देखें।"
+            )}
           </p>
         </div>
       </div>
@@ -175,7 +200,7 @@ export default function RitualsPageContent() {
             <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
-              placeholder="Search ritual by name or timing..."
+              placeholder={t("Search ritual by name or timing...", "नाम या समय से पूजा खोजें...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-amber-200 text-sm bg-amber-50/40 text-[#2a1e17] focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]/30"
@@ -185,7 +210,7 @@ export default function RitualsPageContent() {
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400 hover:text-gray-600"
               >
-                Clear
+                {t("Clear", "हटाएँ")}
               </button>
             )}
           </div>
@@ -193,7 +218,7 @@ export default function RitualsPageContent() {
           {/* Booking Type Filter */}
           <div className="flex items-center gap-2 shrink-0">
             <Filter className="w-4 h-4 text-[#8b1e0f]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Booking:</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-600">{t("Booking:", "बुकिंग:")}</span>
             <div className="inline-flex p-1 bg-amber-100/60 rounded-xl text-xs font-semibold">
               <button
                 onClick={() => setSelectedBookingType("all")}
@@ -203,7 +228,7 @@ export default function RitualsPageContent() {
                     : "text-[#2a1e17] hover:text-[#8b1e0f]"
                 }`}
               >
-                All
+                {t("All", "सभी")}
               </button>
               <button
                 onClick={() => setSelectedBookingType("online")}
@@ -213,7 +238,7 @@ export default function RitualsPageContent() {
                     : "text-[#2a1e17] hover:text-[#8b1e0f]"
                 }`}
               >
-                Online Available
+                {t("Online Available", "ऑनलाइन उपलब्ध")}
               </button>
               <button
                 onClick={() => setSelectedBookingType("cash_counter")}
@@ -223,7 +248,7 @@ export default function RitualsPageContent() {
                     : "text-[#2a1e17] hover:text-[#8b1e0f]"
                 }`}
               >
-                Cash Counter Only
+                {t("Cash Counter Only", "केवल नकद काउंटर")}
               </button>
             </div>
           </div>
@@ -241,7 +266,7 @@ export default function RitualsPageContent() {
                   : "bg-amber-50/60 text-[#2a1e17] hover:bg-amber-100/80 border border-amber-200/60"
               }`}
             >
-              {cat}
+              {catLabel(cat)}
             </button>
           ))}
         </div>
@@ -263,9 +288,12 @@ export default function RitualsPageContent() {
         /* Empty State */
         <div className="bg-white rounded-3xl border border-amber-900/10 p-12 text-center space-y-4 max-w-xl mx-auto shadow-sm">
           <Info className="w-12 h-12 text-amber-500 mx-auto" />
-          <h3 className="font-serif-title text-xl font-bold text-[#2a1e17]">No rituals found</h3>
+          <h3 className="font-serif-title text-xl font-bold text-[#2a1e17]">{t("No rituals found", "कोई पूजा नहीं मिली")}</h3>
           <p className="text-sm text-gray-600">
-            No rituals matched your search filter criteria. Try clearing search keywords or category filters.
+            {t(
+              "No rituals matched your search filter criteria. Try clearing search keywords or category filters.",
+              "आपकी खोज से कोई पूजा मेल नहीं खाती। खोज शब्द या श्रेणी फ़िल्टर हटाकर देखें।"
+            )}
           </p>
           <button
             onClick={() => {
@@ -275,7 +303,7 @@ export default function RitualsPageContent() {
             }}
             className="px-6 py-2.5 rounded-xl bg-[#8b1e0f] text-white text-xs font-bold hover:bg-[#72150a] transition-colors"
           >
-            Reset Filters
+            {t("Reset Filters", "फ़िल्टर हटाएँ")}
           </button>
         </div>
       ) : (
@@ -287,10 +315,10 @@ export default function RitualsPageContent() {
               <div className="flex items-center gap-3 border-b-2 border-[#8b1e0f]/20 pb-3">
                 <div className="w-3 h-3 rounded-full bg-[#8b1e0f]"></div>
                 <h2 className="font-serif-title text-2xl font-bold text-[#2a1e17]">
-                  {category}
+                  {catLabel(category)}
                 </h2>
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#8b1e0f]">
-                  {items.length} {items.length === 1 ? "Item" : "Items"}
+                  {items.length} {t(items.length === 1 ? "Item" : "Items", "पूजाएँ")}
                 </span>
               </div>
 
@@ -305,29 +333,29 @@ export default function RitualsPageContent() {
                       {/* Booking Badge */}
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold tracking-wider uppercase text-amber-800/70">
-                          {ritual.category}
+                          {catLabel(ritual.category)}
                         </span>
                         {ritual.booking_type === "online" ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            <CreditCard className="w-3 h-3" /> Online Booking
+                            <CreditCard className="w-3 h-3" /> {t("Online Booking", "ऑनलाइन बुकिंग")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                            <Building2 className="w-3 h-3" /> Temple Counter Only
+                            <Building2 className="w-3 h-3" /> {t("Temple Counter Only", "केवल मन्दिर काउंटर")}
                           </span>
                         )}
                       </div>
 
                       {/* Title */}
                       <h3 className="font-serif-title text-lg font-bold text-[#2a1e17] group-hover:text-[#8b1e0f] transition-colors leading-snug">
-                        {ritual.name}
+                        {ritualName(ritual)}
                       </h3>
 
                       {/* Price Note if available */}
                       {ritual.price_note && (
                         <div className="flex items-start gap-1.5 text-xs text-amber-900/80 bg-amber-50/80 p-2.5 rounded-xl border border-amber-200/50">
                           <Info className="w-3.5 h-3.5 text-[#8b1e0f] shrink-0 mt-0.5" />
-                          <span className="leading-relaxed">{ritual.price_note}</span>
+                          <span className="leading-relaxed">{ritualNote(ritual.price_note)}</span>
                         </div>
                       )}
                     </div>
@@ -335,7 +363,7 @@ export default function RitualsPageContent() {
                     {/* Price & Action Button Container */}
                     <div className="pt-4 border-t border-amber-900/10 flex items-center justify-between gap-3">
                       <div>
-                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">Dakshina</span>
+                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">{t("Dakshina", "दक्षिणा")}</span>
                         <span className="font-serif-title text-xl font-extrabold text-[#8b1e0f]">
                           {formatPrice(ritual.price)}
                         </span>
@@ -346,13 +374,13 @@ export default function RitualsPageContent() {
                           onClick={() => handleOpenBooking(ritual)}
                           className="px-4 py-2.5 rounded-xl bg-[#8b1e0f] hover:bg-[#72150a] text-white text-xs font-bold shadow-sm hover:shadow transition-all flex items-center gap-1.5"
                         >
-                          <span>Book Online</span>
+                          <span>{t("Book Online", "ऑनलाइन बुक करें")}</span>
                           <ChevronRight className="w-4 h-4" />
                         </button>
                       ) : (
                         <div className="text-right">
                           <span className="inline-block text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
-                            Available at temple cash counter only
+                            {t("Available at temple cash counter only", "केवल मन्दिर के नकद काउंटर पर उपलब्ध")}
                           </span>
                         </div>
                       )}
@@ -372,6 +400,7 @@ export default function RitualsPageContent() {
             {/* Close Button */}
             <button
               onClick={handleCloseBooking}
+              aria-label={t("Close", "बन्द करें")}
               className="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-[#2a1e17] flex items-center justify-center hover:bg-[#8b1e0f] hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
@@ -383,21 +412,24 @@ export default function RitualsPageContent() {
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
                 <h3 className="font-serif-title text-2xl font-bold text-[#2a1e17]">
-                  Booking Request Sent!
+                  {t("Booking Request Sent!", "बुकिंग अनुरोध भेज दिया गया!")}
                 </h3>
                 <p className="text-sm text-gray-700 leading-relaxed">
                   {bookingResponse.message}
                 </p>
 
                 <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 space-y-2 text-left">
-                  <p><strong>Ritual:</strong> {selectedRitualForBooking.name}</p>
-                  <p><strong>Devotee:</strong> {devoteeName || "Devotee"}</p>
-                  <p><strong>Phone:</strong> {phone}</p>
+                  <p><strong>{t("Ritual:", "पूजा:")}</strong> {ritualName(selectedRitualForBooking)}</p>
+                  <p><strong>{t("Devotee:", "यजमान:")}</strong> {devoteeName || t("Devotee", "भक्त")}</p>
+                  <p><strong>{t("Phone:", "फ़ोन:")}</strong> {phone}</p>
                   {bookingResponse.tokenId && (
-                    <p><strong>Reference Token:</strong> <span className="font-bold text-[#8b1e0f]">{bookingResponse.tokenId}</span></p>
+                    <p><strong>{t("Reference Token:", "सन्दर्भ टोकन:")}</strong> <span className="font-bold text-[#8b1e0f]">{bookingResponse.tokenId}</span></p>
                   )}
                   <p className="text-[11px] text-gray-600 pt-1 border-t border-amber-200">
-                    * Our temple desk will process your ritual request and confirm your time slot.
+                    {t(
+                      "* Our temple desk will process your ritual request and confirm your time slot.",
+                      "* मन्दिर कार्यालय आपके अनुरोध पर कार्यवाही कर समय की पुष्टि करेगा।"
+                    )}
                   </p>
                 </div>
 
@@ -405,7 +437,7 @@ export default function RitualsPageContent() {
                   onClick={handleCloseBooking}
                   className="w-full py-3 rounded-xl bg-[#8b1e0f] hover:bg-[#72150a] text-white font-bold text-sm shadow-md transition-colors"
                 >
-                  Done & Close
+                  {t("Done & Close", "ठीक है, बन्द करें")}
                 </button>
               </div>
             ) : (
@@ -416,10 +448,10 @@ export default function RitualsPageContent() {
                   </div>
                   <div>
                     <h3 className="font-serif-title text-xl font-bold text-[#2a1e17]">
-                      Online Ritual Booking
+                      {t("Online Ritual Booking", "ऑनलाइन पूजा बुकिंग")}
                     </h3>
                     <p className="text-xs text-amber-900/70 font-medium">
-                      {selectedRitualForBooking.category}
+                      {catLabel(selectedRitualForBooking.category)}
                     </p>
                   </div>
                 </div>
@@ -427,15 +459,15 @@ export default function RitualsPageContent() {
                 {/* Ritual Summary Card */}
                 <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200/80 space-y-1">
                   <h4 className="font-serif-title font-bold text-sm text-[#2a1e17]">
-                    {selectedRitualForBooking.name}
+                    {ritualName(selectedRitualForBooking)}
                   </h4>
                   {selectedRitualForBooking.price_note && (
                     <p className="text-xs text-gray-600 italic">
-                      {selectedRitualForBooking.price_note}
+                      {ritualNote(selectedRitualForBooking.price_note)}
                     </p>
                   )}
                   <div className="pt-2 flex items-center justify-between text-xs font-bold text-[#8b1e0f]">
-                    <span>Dakshina / Amount:</span>
+                    <span>{t("Dakshina / Amount:", "दक्षिणा / राशि:")}</span>
                     <span className="text-lg font-serif-title font-extrabold">
                       {formatPrice(selectedRitualForBooking.price)}
                     </span>
@@ -446,12 +478,12 @@ export default function RitualsPageContent() {
                 <div className="space-y-3">
                   <div>
                     <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                      Devotee Full Name (यजमान का नाम) *
+                      {t("Devotee Full Name *", "यजमान का पूरा नाम *")}
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Ramesh Kumar Sharma"
+                      placeholder={t("e.g. Ramesh Kumar Sharma", "जैसे: रमेश कुमार शर्मा")}
                       value={devoteeName}
                       onChange={(e) => setDevoteeName(e.target.value)}
                       className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]/30"
@@ -461,12 +493,12 @@ export default function RitualsPageContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                        Phone Number *
+                        {t("Phone Number *", "फ़ोन नंबर *")}
                       </label>
                       <input
                         type="tel"
                         required
-                        placeholder="10-digit mobile"
+                        placeholder={t("10-digit mobile", "10 अंकों का मोबाइल नंबर")}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]/30"
@@ -475,11 +507,11 @@ export default function RitualsPageContent() {
 
                     <div>
                       <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                        Gotra (गोत्र)
+                        {t("Gotra", "गोत्र")}
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Kashyap"
+                        placeholder={t("e.g. Kashyap", "जैसे: कश्यप")}
                         value={gotra}
                         onChange={(e) => setGotra(e.target.value)}
                         className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]/30"
@@ -490,7 +522,7 @@ export default function RitualsPageContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                        Preferred Date *
+                        {t("Preferred Date *", "पूजा की तिथि *")}
                       </label>
                       <input
                         type="date"
@@ -503,7 +535,7 @@ export default function RitualsPageContent() {
 
                     <div>
                       <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                        Email Address (Optional)
+                        {t("Email Address (Optional)", "ईमेल (वैकल्पिक)")}
                       </label>
                       <input
                         type="email"
@@ -517,11 +549,11 @@ export default function RitualsPageContent() {
 
                   <div>
                     <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">
-                      Special Requests / Notes
+                      {t("Special Requests / Notes", "विशेष अनुरोध / टिप्पणी")}
                     </label>
                     <textarea
                       rows={2}
-                      placeholder="Any specific instructions or sankalpa details..."
+                      placeholder={t("Any specific instructions or sankalpa details...", "कोई विशेष निर्देश या संकल्प विवरण...")}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]/30"
@@ -536,7 +568,7 @@ export default function RitualsPageContent() {
                   className="w-full py-3.5 rounded-xl bg-[#8b1e0f] hover:bg-[#72150a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>{isSubmitting ? "Submitting..." : "Send Booking Request"}</span>
+                  <span>{isSubmitting ? t("Submitting...", "भेजा जा रहा है...") : t("Send Booking Request", "बुकिंग अनुरोध भेजें")}</span>
                 </button>
               </form>
             )}

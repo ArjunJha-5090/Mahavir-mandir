@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 import { X, Calendar, CheckCircle2, Sparkles, User, Phone, MapPin } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -16,14 +18,15 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
   const [mobile, setMobile] = useState("");
   const [pujaDate, setPujaDate] = useState("2026-07-28");
   const [isBooked, setIsBooked] = useState(false);
+  const { t } = useLang();
 
   if (!isOpen) return null;
 
   const pujas = [
-    { id: "chhadawa", name: "विशेष चोला एवं सिंदूर चढ़ावा (Hanuman Chhadawa)", price: 1100 },
-    { id: "rudra", name: "रुद्राभिषेक एवं विशेष महाआरती (Rudrabhishek)", price: 2100 },
-    { id: "sundarkand", name: "सुंदरकांड एवं हनुमान चालीसा पाठ (Sundarkand Path)", price: 1500 },
-    { id: "archana", name: "मंगलवार विशेष अष्टोत्तर अर्चना (Tuesday Archana)", price: 501 },
+    { id: "chhadawa", name: t("Special Chola & Sindoor Offering (Hanuman Chhadawa)", "विशेष चोला एवं सिंदूर चढ़ावा"), price: 1100 },
+    { id: "rudra", name: t("Rudrabhishek & Special Maha Aarti", "रुद्राभिषेक एवं विशेष महाआरती"), price: 2100 },
+    { id: "sundarkand", name: t("Sundarkand & Hanuman Chalisa Path", "सुंदरकांड एवं हनुमान चालीसा पाठ"), price: 1500 },
+    { id: "archana", name: t("Tuesday Special Ashtottar Archana", "मंगलवार विशेष अष्टोत्तर अर्चना"), price: 501 },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -45,6 +48,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label={t("Close", "बन्द करें")}
           className="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-espresso-800 flex items-center justify-center hover:bg-saffron-600 hover:text-white transition-colors"
         >
           <X className="w-5 h-5" />
@@ -56,15 +60,22 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               <CheckCircle2 className="w-10 h-10 animate-bounce" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-espresso-900">
-              Puja Booking Confirmed!
+              {t("Puja Booking Confirmed!", "पूजा बुकिंग की पुष्टि हो गई!")}
             </h3>
             <p className="text-sm text-espresso-800/80">
-              Thank you, <strong className="text-saffron-800">{devoteeName || "Devotee"}</strong>. Your <strong className="text-saffron-800">{selectedPuja.name}</strong> has been scheduled for <strong className="text-saffron-800">{pujaDate}</strong>.
+              {t(
+                <>
+                  Thank you, <strong className="text-saffron-800">{devoteeName || "Devotee"}</strong>. Your <strong className="text-saffron-800">{selectedPuja.name}</strong> has been scheduled for <strong className="text-saffron-800">{pujaDate}</strong>.
+                </>,
+                <>
+                  धन्यवाद, <strong className="text-saffron-800">{devoteeName || "भक्त"}</strong>। आपकी <strong className="text-saffron-800">{selectedPuja.name}</strong> पूजा <strong className="text-saffron-800">{pujaDate}</strong> के लिए निर्धारित हो गई है।
+                </>
+              )}
             </p>
             <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-amber-900 space-y-1">
-              <p><strong>Booking Token ID:</strong> MPT-PUJA-{Math.floor(1000 + Math.random() * 9000)}</p>
-              <p><strong>Gotra:</strong> {gotra || "Kashyap"}</p>
-              <p><strong>Puja Prasad:</strong> Collect at Special Counter Gate 1</p>
+              <p><strong>{t("Booking Token ID:", "बुकिंग टोकन संख्या:")}</strong> MPT-PUJA-{Math.floor(1000 + Math.random() * 9000)}</p>
+              <p><strong>{t("Gotra:", "गोत्र:")}</strong> {gotra || t("Kashyap", "कश्यप")}</p>
+              <p><strong>{t("Puja Prasad:", "पूजा प्रसाद:")}</strong> {t("Collect at Special Counter Gate 1", "गेट 1 के विशेष काउंटर से प्राप्त करें")}</p>
             </div>
             <button
               onClick={() => {
@@ -73,7 +84,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               }}
               className="w-full py-3 rounded-full saffron-pill-btn text-white font-bold text-sm shadow-md"
             >
-              Done & Download Token
+              {t("Done & Download Token", "पूर्ण करें एवं टोकन डाउनलोड करें")}
             </button>
           </div>
         ) : (
@@ -84,10 +95,10 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               </div>
               <div>
                 <h3 className="font-serif text-xl font-bold text-espresso-900">
-                  पूजा एवं चढ़ावा बुकिंग (Online Puja Booking)
+                  {t("Online Puja Booking", "पूजा एवं चढ़ावा बुकिंग")}
                 </h3>
                 <p className="text-xs text-amber-900/70 font-medium">
-                  Book Special Rituals at Mahavir Mandir Patna
+                  {t("Book Special Rituals at Mahavir Mandir Patna", "महावीर मन्दिर पटना में विशेष पूजा बुक करें")}
                 </p>
               </div>
             </div>
@@ -95,7 +106,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
             {/* Puja Type */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-espresso-800 uppercase tracking-wide">
-                Select Sacred Ritual (पूजा का प्रकार):
+                {t("Select Sacred Ritual:", "पूजा का प्रकार चुनें:")}
               </label>
               <select
                 value={pujaType}
@@ -115,7 +126,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               <input
                 type="text"
                 required
-                placeholder="Devotee Full Name (यजमान का नाम)"
+                placeholder={t("Devotee Full Name", "यजमान का पूरा नाम")}
                 value={devoteeName}
                 onChange={(e) => setDevoteeName(e.target.value)}
                 className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-saffron-500"
@@ -123,7 +134,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="text"
-                  placeholder="Gotra (गोत्र)"
+                  placeholder={t("Gotra", "गोत्र")}
                   value={gotra}
                   onChange={(e) => setGotra(e.target.value)}
                   className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-saffron-500"
@@ -131,7 +142,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
                 <input
                   type="tel"
                   required
-                  placeholder="Mobile Number"
+                  placeholder={t("Mobile Number", "मोबाइल नंबर")}
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-saffron-500"
@@ -139,7 +150,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               </div>
               <div className="space-y-1">
                 <label className="text-xs font-bold text-espresso-800 uppercase tracking-wide">
-                  Preferred Date (पूजा की तिथि):
+                  {t("Preferred Date:", "पूजा की तिथि:")}
                 </label>
                 <input
                   type="date"
@@ -153,7 +164,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
 
             {/* Summary */}
             <div className="bg-amber-50 p-3 rounded-xl flex items-center justify-between text-xs font-bold text-espresso-900 border border-amber-200">
-              <span>Dakshina Amount (दक्षिणा राशि):</span>
+              <span>{t("Dakshina Amount:", "दक्षिणा राशि:")}</span>
               <span className="text-saffron-800 text-lg font-serif font-extrabold">₹{selectedPuja.price}</span>
             </div>
 
@@ -163,7 +174,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
               className="w-full py-3.5 rounded-full saffron-pill-btn text-white font-bold text-base shadow-lg flex items-center justify-center gap-2"
             >
               <Calendar className="w-5 h-5 text-white" />
-              <span>Confirm & Book Puja Token</span>
+              <span>{t("Confirm & Book Puja Token", "पुष्टि करें एवं पूजा टोकन बुक करें")}</span>
             </button>
           </form>
         )}

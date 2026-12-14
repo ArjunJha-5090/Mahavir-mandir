@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 import { X, Heart, CheckCircle2, QrCode } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -17,6 +19,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
   const [donorPhone, setDonorPhone] = useState("");
   const [panNo, setPanNo] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { t } = useLang();
 
   if (!isOpen) return null;
 
@@ -55,6 +58,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label={t("Close", "बन्द करें")}
           className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-amber-50 text-[#2a1e17] flex items-center justify-center hover:bg-[#8b1e0f] hover:text-white transition-colors"
         >
           <X className="w-5 h-5" />
@@ -66,14 +70,21 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               <CheckCircle2 className="w-10 h-10 animate-bounce" />
             </div>
             <h3 className="font-serif-title text-2xl font-bold text-[#2a1e17]">
-              Donation Received
+              {t("Donation Received", "दान प्राप्त हुआ")}
             </h3>
             <p className="text-sm text-[#2a1e17]/80">
-              Thank you, <strong className="text-[#8b1e0f]">{donorName || "Devotee"}</strong>. Your contribution of <strong className="text-[#8b1e0f]">₹{amount}</strong> has been received by Shree Mahavir Sthan Nayas Samiti.
+              {t(
+                <>
+                  Thank you, <strong className="text-[#8b1e0f]">{donorName || "Devotee"}</strong>. Your contribution of <strong className="text-[#8b1e0f]">₹{amount}</strong> has been received by Shri Mahavir Sthan Nyas Samiti.
+                </>,
+                <>
+                  धन्यवाद, <strong className="text-[#8b1e0f]">{donorName || "भक्त"}</strong>। आपका <strong className="text-[#8b1e0f]">₹{amount}</strong> का योगदान श्री महावीर स्थान न्यास समिति को प्राप्त हो गया है।
+                </>
+              )}
             </p>
             <div className="bg-amber-50 rounded-xl p-4 border border-amber-200 text-xs text-amber-950 space-y-1">
-              <p><strong>Receipt No:</strong> MPT-{Math.floor(100000 + Math.random() * 900000)}</p>
-              <p><strong>Tax Exemption Certificate:</strong> Issued under Section 80G</p>
+              <p><strong>{t("Receipt No:", "रसीद संख्या:")}</strong> MPT-{Math.floor(100000 + Math.random() * 900000)}</p>
+              <p><strong>{t("Tax Exemption Certificate:", "कर छूट प्रमाणपत्र:")}</strong> {t("Issued under Section 80G", "धारा 80G के अन्तर्गत जारी")}</p>
             </div>
             <button
               onClick={() => {
@@ -82,7 +93,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               }}
               className="w-full py-3 rounded-lg bg-[#8b1e0f] hover:bg-[#70160a] text-white font-bold text-sm shadow-md"
             >
-              Close & Download Receipt
+              {t("Close & Download Receipt", "बन्द करें एवं रसीद डाउनलोड करें")}
             </button>
           </div>
         ) : (
@@ -93,10 +104,10 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               </div>
               <div>
                 <h3 className="font-serif-title text-xl font-bold text-[#2a1e17]">
-                  Online Donation (दान सेवा)
+                  {t("Online Donation (दान सेवा)", "ऑनलाइन दान सेवा")}
                 </h3>
                 <p className="text-xs text-amber-900/70 font-medium">
-                  Shree Mahavir Sthan Nayas Samiti • Section 80G Tax Exempt
+                  {t("Shri Mahavir Sthan Nyas Samiti • Section 80G Tax Exempt", "श्री महावीर स्थान न्यास समिति • धारा 80G के अन्तर्गत कर मुक्त")}
                 </p>
               </div>
             </div>
@@ -104,24 +115,24 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
             {/* Cause Selection */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#2a1e17] uppercase tracking-wide">
-                Select Seva Cause:
+                {t("Select Seva Cause:", "सेवा का उद्देश्य चुनें:")}
               </label>
               <select
                 value={cause}
                 onChange={(e) => setCause(e.target.value)}
                 className="w-full p-3 rounded-xl border border-amber-300 text-sm font-semibold bg-amber-50 text-[#2a1e17] focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]"
               >
-                <option value="cancer">Mahavir Cancer Institute (Patient Care)</option>
-                <option value="ladoo">Daridranarayan Feast & Bhandara</option>
-                <option value="vatsalya">Mahavir Vatsalya Child Hospital</option>
-                <option value="temple">Temple Maintenance & Ritual Seva</option>
+                <option value="cancer">{t("Mahavir Cancer Institute (Patient Care)", "महावीर कैंसर संस्थान (रोगी सेवा)")}</option>
+                <option value="ladoo">{t("Daridranarayan Feast & Bhandara", "दरिद्रनारायण भोज एवं भण्डारा")}</option>
+                <option value="vatsalya">{t("Mahavir Vatsalya Child Hospital", "महावीर वात्सल्य शिशु अस्पताल")}</option>
+                <option value="temple">{t("Temple Maintenance & Ritual Seva", "मन्दिर रखरखाव एवं अनुष्ठान सेवा")}</option>
               </select>
             </div>
 
             {/* Preset Amount Grid */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#2a1e17] uppercase tracking-wide">
-                Select Amount (₹):
+                {t("Select Amount (₹):", "राशि चुनें (₹):")}
               </label>
               <div className="grid grid-cols-4 gap-2">
                 {[501, 1100, 2100, 5001].map((val) => (
@@ -143,7 +154,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               {/* Custom Input */}
               <input
                 type="number"
-                placeholder="Or enter custom amount (₹)"
+                placeholder={t("Or enter custom amount (₹)", "या अपनी राशि लिखें (₹)")}
                 value={customAmount}
                 onChange={handleCustomChange}
                 className="w-full mt-2 p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]"
@@ -155,7 +166,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               <input
                 type="text"
                 required
-                placeholder="Full Name (for 80G receipt)"
+                placeholder={t("Full Name (for 80G receipt)", "पूरा नाम (80G रसीद हेतु)")}
                 value={donorName}
                 onChange={(e) => setDonorName(e.target.value)}
                 className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]"
@@ -164,14 +175,14 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
                 <input
                   type="tel"
                   required
-                  placeholder="Mobile Number"
+                  placeholder={t("Mobile Number", "मोबाइल नंबर")}
                   value={donorPhone}
                   onChange={(e) => setDonorPhone(e.target.value)}
                   className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f]"
                 />
                 <input
                   type="text"
-                  placeholder="PAN No. (Optional)"
+                  placeholder={t("PAN No. (Optional)", "पैन नंबर (वैकल्पिक)")}
                   value={panNo}
                   onChange={(e) => setPanNo(e.target.value)}
                   className="w-full p-3 rounded-xl border border-amber-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#8b1e0f] uppercase"
@@ -183,9 +194,9 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
             <div className="flex items-center justify-between bg-amber-50 p-3 rounded-xl text-xs font-semibold text-[#2a1e17]">
               <span className="flex items-center gap-1.5">
                 <QrCode className="w-4 h-4 text-[#8b1e0f]" />
-                <span>UPI / GPay / PhonePe / Cards</span>
+                <span>{t("UPI / GPay / PhonePe / Cards", "यूपीआई / जीपे / फ़ोनपे / कार्ड")}</span>
               </span>
-              <span className="text-emerald-700 font-bold">Secure Gateway</span>
+              <span className="text-emerald-700 font-bold">{t("Secure Gateway", "सुरक्षित भुगतान")}</span>
             </div>
 
             {/* Submit Button */}
@@ -194,7 +205,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               className="w-full py-3.5 rounded-lg bg-[#8b1e0f] hover:bg-[#70160a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"
             >
               <Heart className="w-4 h-4 fill-white" />
-              <span>Proceed to Donate ₹{amount}</span>
+              <span>{t(`Proceed to Donate ₹${amount}`, `₹${amount} दान करें`)}</span>
             </button>
           </form>
         )}

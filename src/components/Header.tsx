@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { useLang } from "@/lib/i18n";
+import LanguageToggle from "@/components/LanguageToggle";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Removed FacebookIcon
@@ -18,6 +20,16 @@ export default function Header({
   onOpenDisclaimer,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t, lang } = useLang();
+
+  const navLinks = [
+    { href: "/#about", label: t("About Us", "हमारे बारे में") },
+    { href: "/rituals", label: t("Rituals & Offerings", "पूजा एवं चढ़ावा") },
+    { href: "/#publications", label: t("Research & Publications", "शोध एवं प्रकाशन") },
+    { href: "/#online-services", label: t("Online Services", "ऑनलाइन सेवाएँ") },
+    { href: "/#health-institutes", label: t("Health Institutes", "स्वास्थ्य संस्थान") },
+    { href: "/contact", label: t("Contact Us", "संपर्क करें") },
+  ];
 
   const [stage, setStage] = useState<"centered" | "moving" | "settled">("centered");
 
@@ -84,16 +96,16 @@ export default function Header({
                 <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-white p-1.5 sm:p-2 flex items-center justify-center shadow-lg border border-amber-400/40 shrink-0">
                   <img
                     src="/images/logo.png"
-                    alt="Mahavir Mandir Logo"
+                    alt={t("Mahavir Mandir Logo", "महावीर मन्दिर प्रतीक चिह्न")}
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="flex flex-col min-w-0">
                   <h1 className="font-serif-title text-[20px] sm:text-[34px] font-bold tracking-tight text-[#2a1e17] leading-snug whitespace-nowrap truncate sm:overflow-visible">
-                    Mahavir Mandir
+                    {t("Mahavir Mandir", "महावीर मन्दिर")}
                   </h1>
                   <p className="text-[11px] sm:text-[15px] text-[#8b1e0f] font-bold tracking-wide whitespace-nowrap truncate sm:overflow-visible">
-                    Shree Mahavir Sthan Nayas Samiti
+                    {t("Shri Mahavir Sthan Nyas Samiti", "श्री महावीर स्थान न्यास समिति")}
                   </p>
                 </div>
               </motion.div>
@@ -115,24 +127,28 @@ export default function Header({
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[12px] leading-snug">
             <div className="flex items-center gap-1.5 overflow-hidden truncate">
-              <span className="text-amber-300 font-bold shrink-0">Notice:</span>
+              <span className="text-amber-300 font-bold shrink-0">{t("Notice:", "सूचना:")}</span>
               <span className="truncate font-medium text-amber-100/95">
-                Beware of fake sites/pages collecting donations in our name. Official sites: mahavirmandirpatna.org · mahavirmandir.org · viraatramayanmandir.net/.org
+                {t(
+                  "Beware of fake sites/pages collecting donations in our name. Official sites:",
+                  "हमारे नाम पर दान इकट्ठा करने वाली नकली साइटों/पेजों से सावधान रहें। आधिकारिक साइटें:"
+                )}{" "}
+                mahavirmandirpatna.org · mahavirmandir.org · viraatramayanmandir.net/.org
               </span>
             </div>
             <button
               onClick={onOpenDisclaimer}
               className="shrink-0 font-bold text-amber-300 hover:text-white underline ml-2 transition-colors cursor-pointer text-[12px]"
             >
-              Read More
+              {t("Read More", "और पढ़ें")}
             </button>
           </div>
         </motion.div>
 
         {/* Main Nav Bar */}
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-3.5 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           {/* Emblem & Name */}
-          <div className="min-h-[44px] flex items-center shrink-0">
+          <div className="min-h-[44px] flex items-center min-w-0 flex-1 xl:flex-none">
             {stage !== "centered" ? (
               <motion.a
                 href="/"
@@ -142,21 +158,21 @@ export default function Header({
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ willChange: "transform" }}
-                className="flex items-center gap-3 group"
+                className="flex items-center gap-2 sm:gap-3 group min-w-0"
               >
-                <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform border border-amber-400/40 shrink-0">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform border border-amber-400/40 shrink-0">
                   <img
                     src="/images/logo.png"
-                    alt="Mahavir Mandir Logo"
+                    alt={t("Mahavir Mandir Logo", "महावीर मन्दिर प्रतीक चिह्न")}
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <h1 className="font-serif-title text-lg sm:text-xl font-bold tracking-tight text-[#2a1e17] group-hover:text-[#8b1e0f] transition-colors leading-snug whitespace-nowrap truncate sm:overflow-visible">
-                    Mahavir Mandir, Patna
+                  <h1 className="font-serif-title text-[15px] sm:text-xl font-bold tracking-tight text-[#2a1e17] group-hover:text-[#8b1e0f] transition-colors leading-snug whitespace-nowrap truncate">
+                    {t("Mahavir Mandir, Patna", "महावीर मन्दिर, पटना")}
                   </h1>
-                  <p className="text-xs text-[#8b1e0f] font-semibold tracking-wide whitespace-nowrap truncate sm:overflow-visible">
-                    Shree Mahavir Sthan Nayas Samiti
+                  <p className="text-[11px] sm:text-xs text-[#8b1e0f] font-semibold tracking-wide whitespace-nowrap truncate">
+                    {t("Shri Mahavir Sthan Nyas Samiti", "श्री महावीर स्थान न्यास समिति")}
                   </p>
                 </div>
               </motion.a>
@@ -170,132 +186,43 @@ export default function Header({
             variants={navContainerVariants}
             initial="hidden"
             animate={stage === "centered" ? "hidden" : "visible"}
-            className="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-[#2a1e17]"
+            className={`hidden xl:flex items-center gap-5 2xl:gap-7 font-bold text-[#2a1e17] ${
+              lang === "hi" ? "text-sm" : "text-[11px] 2xl:text-xs uppercase tracking-wide"
+            }`}
           >
-            <motion.a variants={navItemVariants} href="/#about" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              About Us
-            </motion.a>
-            <motion.a variants={navItemVariants} href="/rituals" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              Rituals & Offerings
-            </motion.a>
-            <motion.a variants={navItemVariants} href="/#publications" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              Research & Publications
-            </motion.a>
-            <motion.a variants={navItemVariants} href="/#online-services" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              Online Services
-            </motion.a>
-            <motion.a variants={navItemVariants} href="/#health-institutes" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              Health Institutes
-            </motion.a>
-            <motion.a variants={navItemVariants} href="/contact" className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
-              Contact Us
-            </motion.a>
+            {navLinks.map((l) => (
+              <motion.a key={l.href} variants={navItemVariants} href={l.href} className="whitespace-nowrap hover:text-[#8b1e0f] transition-colors py-1">
+                {l.label}
+              </motion.a>
+            ))}
           </motion.nav>
 
-          {/* Right-side action icons: Language + Facebook */}
+          {/* Right side: language switch + mobile menu */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={stage === "centered" ? { opacity: 0 } : { opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="hidden lg:flex items-center gap-2"
+            className="flex items-center gap-1 sm:gap-2 shrink-0"
           >
-            {/* Google Translate trigger */}
+            <LanguageToggle />
             <button
-              aria-label="Translate page"
-              title="Translate page"
-              onClick={() => {
-                // Trigger the hidden Google Translate select via click
-                const sel = document.querySelector<HTMLSelectElement>('#google_translate_element select.goog-te-combo');
-                if (sel) sel.focus();
-                // Also dispatch a custom event so SideEdgeTabs can intercept if needed
-                // For now: open the FAB panel — we open the widget directly
-                const el = document.querySelector<HTMLElement>('#google_translate_element');
-                if (el) el.style.display = 'block';
-                // Show a small inline translate popover
-                const existing = document.getElementById('nav-translate-popover');
-                if (existing) { existing.remove(); return; }
-
-                const pop = document.createElement('div');
-                pop.id = 'nav-translate-popover';
-                pop.style.cssText = 'position:fixed;top:64px;right:8px;z-index:9999;background:#2a1e17;border:1px solid rgba(251,191,36,0.3);border-radius:16px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,0.4);min-width:230px';
-                pop.innerHTML = `
-                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-                    <span style="color:#fcd34d;font-weight:700;font-size:13px">🌐 Translate Page</span>
-                    <button id="nav-translate-close" style="color:#fcd34d;background:none;border:none;cursor:pointer;font-size:18px;line-height:1">&times;</button>
-                  </div>
-                  <p style="color:rgba(254,243,199,0.5);font-size:11px;margin-bottom:8px">Select language:</p>
-                  <div id="nav-gt-clone"></div>
-                  <p style="color:rgba(254,243,199,0.25);font-size:10px;margin-top:8px">Powered by Google Translate</p>
-                `;
-                document.body.appendChild(pop);
-                document.getElementById('nav-translate-close')?.addEventListener('click', () => pop.remove());
-
-                // Find the GT select — check both possible locations
-                const srcSel =
-                  document.querySelector<HTMLSelectElement>('#google_translate_element select.goog-te-combo') ||
-                  document.querySelector<HTMLSelectElement>('select.goog-te-combo');
-                const container = document.getElementById('nav-gt-clone');
-
-                if (srcSel && container) {
-                  const cloned = srcSel.cloneNode(true) as HTMLSelectElement;
-                  cloned.style.cssText = 'width:100%;background:#1a110c;color:#fde68a;border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer;outline:none';
-                  cloned.addEventListener('change', (e) => {
-                    srcSel.value = (e.target as HTMLSelectElement).value;
-                    srcSel.dispatchEvent(new Event('change'));
-                  });
-                  container.appendChild(cloned);
-                } else if (container) {
-                  container.innerHTML = '<span style="color:rgba(254,243,199,0.4);font-size:11px">Still loading\u2026 please try again in a moment.</span>';
-                }
-
-                // Close on outside click
-                setTimeout(() => {
-                  document.addEventListener('mousedown', function handler(e) {
-                    if (!pop.contains(e.target as Node)) { pop.remove(); document.removeEventListener('mousedown', handler); }
-                  });
-                }, 100);
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400/30 bg-amber-50/60 hover:bg-amber-100/80 text-[#2a1e17] hover:text-[#8b1e0f] transition-all duration-200 cursor-pointer group"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={t("Menu", "मेन्यू")}
+              className="xl:hidden p-2 rounded-lg text-[#2a1e17] hover:bg-amber-100/60"
             >
-              <Globe className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              <span className="text-[11px] font-bold uppercase tracking-wider">Language</span>
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 text-[#2a1e17]" />}
             </button>
-
           </motion.div>
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={stage === "centered" ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-[#2a1e17] hover:bg-amber-100/60"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 text-[#2a1e17]" />}
-          </motion.button>
         </div>
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#faf7f2] border-b border-amber-900/10 px-6 py-4 space-y-3 font-semibold text-xs text-[#2a1e17] shadow-lg">
-            <a href="/#about" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              About Us
-            </a>
-            <a href="/rituals" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              Rituals & Offerings
-            </a>
-            <a href="/#publications" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              Research & Publications
-            </a>
-            <a href="/#online-services" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              Online Services
-            </a>
-            <a href="/#health-institutes" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              Health Institutes
-            </a>
-            <a href="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
-              Contact Us
-            </a>
+          <div className="xl:hidden bg-[#faf7f2] border-b border-amber-900/10 px-6 py-4 space-y-3 font-semibold text-sm text-[#2a1e17] shadow-lg">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#8b1e0f]">
+                {l.label}
+              </a>
+            ))}
 
             <div className="pt-2 border-t border-amber-900/10 space-y-2">
               <button
@@ -305,7 +232,7 @@ export default function Header({
                 }}
                 className="w-full py-2.5 rounded-lg bg-[#8b1e0f] text-white font-bold text-xs"
               >
-                Watch Live Darshan Stream
+                {t("Watch Live Darshan Stream", "लाइव दर्शन देखें")}
               </button>
               <button
                 onClick={() => {
@@ -314,7 +241,7 @@ export default function Header({
                 }}
                 className="w-full py-2.5 rounded-lg bg-amber-500 text-gray-950 font-bold text-xs"
               >
-                Online Donation / Offering
+                {t("Online Donation / Offering", "ऑनलाइन दान / चढ़ावा")}
               </button>
             </div>
           </div>

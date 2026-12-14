@@ -17,7 +17,7 @@ export default function CenterOfFaith() {
     expansion:
       "Expansion of Mahavir Temple complex has included multi-storey halls, extensive queue management corridors, health institutions, and publication centers serving thousands of visitors daily.",
     history:
-      "Mahavir Mandir is one of the ancient temples of Lord Hanuman situated near Patna Junction. Rebuilt and managed under Shree Mahavir Sthan Nayas Samiti, it has grown into one of North India's foremost religious and charitable trusts.",
+      "Mahavir Mandir is one of the ancient temples of Lord Hanuman situated near Patna Junction. Rebuilt and managed under Shri Mahavir Sthan Nyas Samiti, it has grown into one of North India's foremost religious and charitable trusts.",
   };
 
   return (

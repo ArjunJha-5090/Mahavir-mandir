@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import "./globals.css";
-import GoogleTranslateLoader from "@/components/GoogleTranslateLoader";
+import { LanguageProvider } from "@/lib/i18n";
+import { DEFAULT_LANG, LANG_COOKIE, type Lang } from "@/lib/lang";
 
 export const metadata: Metadata = {
-  title: "Mahavir Mandir Patna | Shree Mahavir Sthan Nayas Samiti",
+  title: "महावीर मन्दिर पटना | Mahavir Mandir Patna | Shri Mahavir Sthan Nyas Samiti",
   description:
-    "Official Portal of Mahavir Mandir Patna (Shree Mahavir Sthan Nayas Samiti, Patna, Bihar). Information on Rituals, Offerings, Daily Schedule, and Health Institutes.",
+    "महावीर मन्दिर पटना (श्री महावीर स्थान न्यास समिति) — पूजा, चढ़ावा, दैनिक आरती समय एवं स्वास्थ्य संस्थानों की जानकारी। Portal of Mahavir Mandir Patna (Shri Mahavir Sthan Nyas Samiti, Patna, Bihar).",
   keywords: [
+    "महावीर मन्दिर पटना",
     "Mahavir Mandir Patna",
-    "Shree Mahavir Sthan Nayas Samiti",
+    "Shri Mahavir Sthan Nyas Samiti",
     "Hanuman Temple Patna",
     "Patna Junction Mandir",
     "Mahavir Cancer Institute",
@@ -20,8 +23,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Hindi by default; the language switch stores the visitor's choice in a cookie.
+  const saved = cookies().get(LANG_COOKIE)?.value;
+  const lang: Lang = saved === "en" || saved === "hi" ? saved : DEFAULT_LANG;
+
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang={lang} className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -30,19 +37,12 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="bg-[#faf7f2] text-[#2a1e17] antialiased selection:bg-[#8b1e0f] selection:text-white">
-        {/*
-          GoogleTranslateLoader is a Client Component that:
-          1. Renders the #google_translate_element anchor div (off-screen, not hidden)
-          2. Defines window.googleTranslateElementInit on mount
-          3. Injects the GT script imperatively (guaranteed order)
-        */}
-        <GoogleTranslateLoader />
-        {children}
+        <LanguageProvider initialLang={lang}>{children}</LanguageProvider>
       </body>
     </html>
   );

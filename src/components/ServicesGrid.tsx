@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { motion } from "framer-motion";
 import { Flame, BookOpen, Star, Car, ChevronRight, Sparkles } from "lucide-react";
 
@@ -13,11 +15,11 @@ const services = [
     bg: "bg-red-50",
     border: "border-red-200",
     items: [
-      "Daridranarayan feast",
-      "Vermillion adornment (Sindoor Chola)",
-      "Akhand-jyoti (Eternal flame)",
-      "Flag hoisting ceremony",
-      "Floral adornment (Phool Shringar)",
+      ["Daridranarayan feast", "दरिद्रनारायण भोज"],
+      ["Vermillion adornment (Sindoor Chola)", "सिन्दूर चोला"],
+      ["Akhand-jyoti (Eternal flame)", "अखण्ड ज्योति"],
+      ["Flag hoisting ceremony", "ध्वजारोहण"],
+      ["Floral adornment (Phool Shringar)", "फूल श्रृंगार"],
     ],
   },
   {
@@ -29,11 +31,11 @@ const services = [
     bg: "bg-amber-50",
     border: "border-amber-200",
     items: [
-      "Rudrabhishek & Satyanarayan Katha",
-      "Hanumat-worship & Ramarcha-worship",
-      "Brihad-manokamana yagya",
-      "Grahasanti & Rogashanti Havan",
-      "Mundan ritual",
+      ["Rudrabhishek & Satyanarayan Katha", "रुद्राभिषेक एवं सत्यनारायण कथा"],
+      ["Hanumat-worship & Ramarcha-worship", "हनुमत्-पूजा एवं रामार्चा-पूजा"],
+      ["Brihad-manokamana yagya", "बृहद् मनोकामना यज्ञ"],
+      ["Grahasanti & Rogashanti Havan", "ग्रहशान्ति एवं रोगशान्ति हवन"],
+      ["Mundan ritual", "मुण्डन संस्कार"],
     ],
   },
   {
@@ -45,11 +47,11 @@ const services = [
     bg: "bg-orange-50",
     border: "border-orange-200",
     items: [
-      "Mahamrityunjaya chanting",
-      "Sunderkand Ramcharitmanas",
-      "Shri Durga Saptashati & Ram Raksha Stotra",
-      "Kalash-establishment ceremony",
-      "Initiation into Ramavat sect",
+      ["Mahamrityunjaya chanting", "महामृत्युंजय जप"],
+      ["Sunderkand Ramcharitmanas", "सुन्दरकाण्ड रामचरितमानस पाठ"],
+      ["Shri Durga Saptashati & Ram Raksha Stotra", "श्री दुर्गा सप्तशती एवं राम रक्षा स्तोत्र"],
+      ["Kalash-establishment ceremony", "कलश स्थापना"],
+      ["Initiation into Ramavat sect", "रामावत सम्प्रदाय में दीक्षा"],
     ],
   },
   {
@@ -61,10 +63,10 @@ const services = [
     bg: "bg-blue-50",
     border: "border-blue-200",
     items: [
-      "Vehicle worship (bicycle, auto, motorcycle)",
-      "Palmistry & horoscope testing",
-      "Astrological calculations",
-      "Bride-groom horoscope matching",
+      ["Vehicle worship (bicycle, auto, motorcycle)", "वाहन पूजा (साइकिल, ऑटो, मोटरसाइकिल)"],
+      ["Palmistry & horoscope testing", "हस्तरेखा एवं कुण्डली परीक्षण"],
+      ["Astrological calculations", "ज्योतिषीय गणना"],
+      ["Bride-groom horoscope matching", "वर-वधू कुण्डली मिलान"],
     ],
   },
 ];
@@ -79,6 +81,7 @@ const cardVariants = {
 };
 
 export default function ServicesGrid() {
+  const { t, lang } = useLang();
   return (
     <section id="services" className="relative py-16 sm:py-24 bg-[#faf7f2] overflow-hidden">
       {/* Background decoration */}
@@ -96,16 +99,19 @@ export default function ServicesGrid() {
         <div className="mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="block w-8 h-px bg-amber-400" />
-            <span className="text-[#8b1e0f] text-xs font-bold uppercase tracking-[0.2em]">पूजा एवं सेवा</span>
+            <span className="text-[#8b1e0f] text-xs font-bold uppercase tracking-[0.2em]">{t("Worship & Services", "पूजा एवं सेवा")}</span>
             <span className="block w-8 h-px bg-amber-400" />
           </div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2 className="font-serif-title text-3xl sm:text-4xl md:text-5xl font-bold text-[#2a1e17] leading-tight">
-                Rituals &amp; <span className="text-[#8b1e0f]">Offerings</span>
+                {t("Rituals & ", "पूजा एवं ")}<span className="text-[#8b1e0f]">{t("Offerings", "चढ़ावा")}</span>
               </h2>
               <p className="mt-3 text-[#5a3a1a]/70 text-sm sm:text-base max-w-xl leading-relaxed">
-                Comprehensive ritualistic, devotional &amp; astrological services performed daily under Vedic traditions at Mahavir Mandir Patna.
+                {t(
+                  "Comprehensive ritualistic, devotional & astrological services performed daily under Vedic traditions at Mahavir Mandir Patna.",
+                  "महावीर मन्दिर पटना में वैदिक परम्परा के अनुसार प्रतिदिन होने वाली अनुष्ठान, भक्ति एवं ज्योतिष सम्बन्धी सेवाएँ।"
+                )}
               </p>
             </div>
             <a
@@ -113,7 +119,7 @@ export default function ServicesGrid() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8b1e0f] text-white text-xs font-bold hover:bg-[#a0251a] transition-colors shrink-0 shadow-lg shadow-[#8b1e0f]/20"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              View All Rituals
+              {t("View All Rituals", "सभी पूजाएँ देखें")}
             </a>
           </div>
           <div className="mt-6 flex items-center gap-3">
@@ -152,16 +158,20 @@ export default function ServicesGrid() {
 
                   {/* Title */}
                   <h3 className="font-serif-title text-[17px] font-bold text-[#2a1e17] group-hover:text-[#8b1e0f] transition-colors leading-snug mb-1">
-                    {srv.title}
+                    {t(srv.title, srv.sanskrit)}
                   </h3>
-                  <p className="text-[#8b1e0f]/60 text-xs mb-4 font-medium">{srv.sanskrit}</p>
+                  {lang === "en" ? (
+                    <p className="text-[#8b1e0f]/60 text-xs mb-4 font-medium">{srv.sanskrit}</p>
+                  ) : (
+                    <div className="mb-4" />
+                  )}
 
                   {/* Items list */}
                   <ul className="space-y-2 flex-1">
                     {srv.items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs text-[#2a1e17]/80 leading-snug">
                         <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                        {item}
+                        {t(item[0], item[1])}
                       </li>
                     ))}
                   </ul>
@@ -171,7 +181,7 @@ export default function ServicesGrid() {
                     href="/rituals"
                     className="mt-5 pt-4 border-t border-amber-100 flex items-center gap-1.5 text-xs font-bold text-[#8b1e0f] group-hover:gap-2.5 transition-all"
                   >
-                    View rates &amp; booking
+                    {t("View rates & booking", "दरें एवं बुकिंग देखें")}
                     <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                 </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Building2, Landmark, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
@@ -12,6 +14,8 @@ const tabs = [
     subtitle: "निर्माण एवं संरचना",
     content:
       "The present temple complex was renovated between November 30, 1984 and March 4, 1985. Covering an expansive area of 10,000 square feet, the complex provides complete amenities for visitors and devotees. Upon entering the temple complex, stairs on a platform on the left lead to the main area of the temple, called the Sanctum Sanctorum, where Lord Hanuman is enshrined. Surrounding this is a wide corridor containing the deity of Lord Shiva.",
+    contentHi:
+      "वर्तमान मन्दिर परिसर का जीर्णोद्धार 30 नवम्बर 1984 से 4 मार्च 1985 के बीच हुआ। 10,000 वर्ग फ़ुट के विस्तृत क्षेत्र में फैला यह परिसर दर्शनार्थियों और भक्तों के लिए सभी सुविधाएँ उपलब्ध कराता है। परिसर में प्रवेश करते ही बाईं ओर चबूतरे पर बनी सीढ़ियाँ मन्दिर के मुख्य भाग, गर्भगृह, तक ले जाती हैं, जहाँ भगवान हनुमान विराजमान हैं। इसके चारों ओर एक चौड़ा गलियारा है, जिसमें भगवान शिव का विग्रह स्थापित है।",
   },
   {
     id: "expansion",
@@ -20,6 +24,8 @@ const tabs = [
     subtitle: "मंदिर का विस्तार",
     content:
       "Over the decades, Mahavir Mandir has expanded into a major pilgrimage and civic complex. Facilities include multi-storey devotional halls, streamlined queue corridors, research centers, publication units, and world-class charitable hospitals serving millions of devotees each year.",
+    contentHi:
+      "दशकों में महावीर मन्दिर एक प्रमुख तीर्थ एवं जनसेवा परिसर के रूप में विकसित हुआ है। यहाँ बहुमंज़िला भक्ति कक्ष, सुव्यवस्थित कतार गलियारे, शोध केन्द्र, प्रकाशन इकाइयाँ और विश्वस्तरीय धर्मार्थ अस्पताल हैं, जो हर वर्ष लाखों भक्तों की सेवा करते हैं।",
   },
   {
     id: "history",
@@ -28,22 +34,26 @@ const tabs = [
     subtitle: "प्राचीन इतिहास",
     content:
       "Mahavir Mandir is one of the oldest and holiest Hindu temples dedicated to Lord Hanuman in India. Located right near Patna Junction station, the Sankat Mochan shrine holds a sacred place in the hearts of millions of devotees who visit throughout the year, especially during Ram Navami.",
+    contentHi:
+      "महावीर मन्दिर भारत में भगवान हनुमान को समर्पित सबसे प्राचीन और पवित्र हिन्दू मन्दिरों में से एक है। पटना जंक्शन स्टेशन के ठीक पास स्थित यह संकटमोचन धाम लाखों भक्तों के हृदय में पवित्र स्थान रखता है, जो पूरे वर्ष, विशेषकर रामनवमी पर, यहाँ दर्शन के लिए आते हैं।",
   },
 ];
 
 // Temple photos — user places these in public/images/
 const templePhotos = [
-  { src: "/images/temp3.jpg", alt: "Mahavir Mandir Temple View" },
-  { src: "/images/temp5.jpg", alt: "Temple Premises & Devotees" },
-  { src: "/images/temp2.jpg", alt: "Sanctum Sanctorum" },
-  { src: "/images/temp1.jpg", alt: "Temple Exterior" },
+  { src: "/images/temp3.jpg", alt: "Mahavir Mandir Temple View", altHi: "महावीर मन्दिर का दृश्य" },
+  { src: "/images/temp5.jpg", alt: "Temple Premises & Devotees", altHi: "मन्दिर परिसर एवं भक्तगण" },
+  { src: "/images/temp2.jpg", alt: "Sanctum Sanctorum", altHi: "गर्भगृह" },
+  { src: "/images/temp1.jpg", alt: "Temple Exterior", altHi: "मन्दिर का बाहरी भाग" },
 ];
 
 export default function SanctumHistory() {
   const [activeTab, setActiveTab] = useState("construction");
   const [photoIdx, setPhotoIdx] = useState(0);
+  const { t, lang } = useLang();
+  const photoAlt = (p: (typeof templePhotos)[number]) => t(p.alt, p.altHi);
 
-  const current = tabs.find((t) => t.id === activeTab) || tabs[0];
+  const current = tabs.find((tab) => tab.id === activeTab) || tabs[0];
 
   function prevPhoto() { setPhotoIdx((p) => (p + templePhotos.length - 1) % templePhotos.length); }
   function nextPhoto() { setPhotoIdx((p) => (p + 1) % templePhotos.length); }
@@ -61,15 +71,18 @@ export default function SanctumHistory() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="block w-8 h-px bg-amber-400" />
-            <span className="text-[#8b1e0f] text-xs font-bold uppercase tracking-[0.2em]">प्राचीन धाम</span>
+            <span className="text-[#8b1e0f] text-xs font-bold uppercase tracking-[0.2em]">{t("Ancient Shrine", "प्राचीन धाम")}</span>
             <span className="block w-8 h-px bg-amber-400" />
           </div>
           <h2 className="font-serif-title text-3xl sm:text-4xl md:text-5xl font-bold text-[#2a1e17]">
-            Ancient Mahavir Temple,{" "}
-            <span className="text-[#8b1e0f]">Patna</span>
+            {t("Ancient Mahavir Temple,", "प्राचीन महावीर मन्दिर,")}{" "}
+            <span className="text-[#8b1e0f]">{t("Patna", "पटना")}</span>
           </h2>
           <p className="mt-3 text-[#5a3a1a]/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            One of the holiest Hanuman temples in India — a living centre of faith, healing, and devotion since ancient times.
+            {t(
+              "One of the holiest Hanuman temples in India — a living centre of faith, healing, and devotion since ancient times.",
+              "भारत के सबसे पवित्र हनुमान मन्दिरों में से एक — प्राचीन काल से आस्था, आरोग्य और भक्ति का जीवन्त केन्द्र।"
+            )}
           </p>
           <div className="mt-5 flex items-center justify-center gap-3">
             <div className="h-px w-16 bg-gradient-to-r from-transparent to-amber-400" />
@@ -95,7 +108,7 @@ export default function SanctumHistory() {
                 <motion.img
                   key={photoIdx}
                   src={templePhotos[photoIdx].src}
-                  alt={templePhotos[photoIdx].alt}
+                  alt={photoAlt(templePhotos[photoIdx])}
                   initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
@@ -107,7 +120,7 @@ export default function SanctumHistory() {
               {/* Fallback visible behind image */}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-amber-100 to-[#faf0e6]">
                 <div className="text-6xl opacity-30">🛕</div>
-                <p className="text-[#8b1e0f]/40 text-xs font-medium">{templePhotos[photoIdx].alt}</p>
+                <p className="text-[#8b1e0f]/40 text-xs font-medium">{photoAlt(templePhotos[photoIdx])}</p>
               </div>
 
               {/* Gradient overlay */}
@@ -116,12 +129,14 @@ export default function SanctumHistory() {
               {/* Nav arrows */}
               <button
                 onClick={prevPhoto}
+                aria-label={t("Previous photo", "पिछली तस्वीर")}
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-[#8b1e0f] hover:bg-white transition shadow-lg cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={nextPhoto}
+                aria-label={t("Next photo", "अगली तस्वीर")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-[#8b1e0f] hover:bg-white transition shadow-lg cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -130,7 +145,7 @@ export default function SanctumHistory() {
               {/* Caption */}
               <div className="absolute bottom-3 left-0 right-0 flex justify-center">
                 <span className="bg-black/40 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full">
-                  {templePhotos[photoIdx].alt}
+                  {photoAlt(templePhotos[photoIdx])}
                 </span>
               </div>
             </div>
@@ -147,7 +162,7 @@ export default function SanctumHistory() {
                 >
                   <img
                     src={p.src}
-                    alt={p.alt}
+                    alt={photoAlt(p)}
                     className="w-full h-full object-cover"
                   />
                 </button>
@@ -183,7 +198,7 @@ export default function SanctumHistory() {
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
-                    {tab.title}
+                    {t(tab.title, tab.subtitle)}
                   </button>
                 );
               })}
@@ -204,8 +219,8 @@ export default function SanctumHistory() {
                     {(() => { const Icon = current.icon; return <Icon className="w-5 h-5 text-white" strokeWidth={1.8} />; })()}
                   </div>
                   <div>
-                    <h3 className="font-serif-title text-lg font-bold text-[#2a1e17]">{current.title}</h3>
-                    <p className="text-[#8b1e0f]/70 text-xs font-medium">{current.subtitle}</p>
+                    <h3 className="font-serif-title text-lg font-bold text-[#2a1e17]">{t(current.title, current.subtitle)}</h3>
+                    {lang === "en" && <p className="text-[#8b1e0f]/70 text-xs font-medium">{current.subtitle}</p>}
                   </div>
                 </div>
 
@@ -217,14 +232,14 @@ export default function SanctumHistory() {
                 </div>
 
                 <p className="text-sm text-[#2a1e17]/85 leading-relaxed font-normal">
-                  {current.content}
+                  {t(current.content, current.contentHi)}
                 </p>
 
                 <a
                   href="#"
                   className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#8b1e0f] hover:gap-2.5 transition-all"
                 >
-                  Read complete historical records
+                  {t("Read complete historical records", "सम्पूर्ण ऐतिहासिक विवरण पढ़ें")}
                   <ChevronRight className="w-3.5 h-3.5" />
                 </a>
               </motion.div>
@@ -233,9 +248,9 @@ export default function SanctumHistory() {
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-3">
               {[
-                { value: "10,000", label: "Sq. Ft. Complex" },
-                { value: "1985", label: "Year Renovated" },
-                { value: "Millions", label: "Annual Visitors" },
+                { value: "10,000", label: t("Sq. Ft. Complex", "वर्ग फ़ुट परिसर") },
+                { value: "1985", label: t("Year Renovated", "जीर्णोद्धार वर्ष") },
+                { value: t("Millions", "लाखों"), label: t("Annual Visitors", "वार्षिक दर्शनार्थी") },
               ].map((stat, i) => (
                 <div key={i} className="bg-white rounded-xl p-3 text-center border border-amber-100 shadow-sm">
                   <div className="font-serif-title text-lg font-black text-[#8b1e0f]">{stat.value}</div>

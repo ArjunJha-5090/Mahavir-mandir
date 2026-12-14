@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { motion } from "framer-motion";
 import { Activity, Heart, Eye, Stethoscope, Building2, Baby, ExternalLink, ChevronRight } from "lucide-react";
 
@@ -16,6 +18,9 @@ const institutes = [
     iconColor: "text-rose-700",
     link: "https://mahavirmandirpatna.org/mahavir-cancer-sansthan/",
     stat: "Cancer Care",
+    nameHi: "महावीर कैंसर संस्थान",
+    descHi: "उन्नत कैंसर उपचार और शोध का प्रमुख केन्द्र, जहाँ सभी के लिए किफ़ायती दरों पर इलाज उपलब्ध है।",
+    statHi: "कैंसर उपचार",
   },
   {
     name: "Mahavir Health Institute",
@@ -29,6 +34,9 @@ const institutes = [
     iconColor: "text-blue-700",
     link: "https://mahavirarogyasansthan.com/",
     stat: "Multi-Specialty",
+    nameHi: "महावीर आरोग्य संस्थान",
+    descHi: "बहु-विशेषज्ञता बाह्य रोगी एवं जाँच सेवाएँ। समाज के सभी वर्गों के लिए सम्पूर्ण स्वास्थ्य सेवा।",
+    statHi: "बहु-विशेषज्ञता",
   },
   {
     name: "Mahavir Vatsalya Hospital",
@@ -42,6 +50,9 @@ const institutes = [
     iconColor: "text-pink-700",
     link: "http://www.mahavirvaatsalya.com/",
     stat: "Mother & Child",
+    nameHi: "महावीर वात्सल्य अस्पताल",
+    descHi: "माँ और शिशु के लिए समर्पित सुपर-स्पेशियलिटी अस्पताल, जहाँ विश्वस्तरीय नवजात एवं शिशु चिकित्सा उपलब्ध है।",
+    statHi: "माँ एवं शिशु",
   },
   {
     name: "Mahavir Netralaya",
@@ -55,6 +66,9 @@ const institutes = [
     iconColor: "text-emerald-700",
     link: "https://mahavirarogyasansthan.com/eye/",
     stat: "Eye Care",
+    nameHi: "महावीर नेत्रालय",
+    descHi: "विशेष नेत्र चिकित्सा केन्द्र, जहाँ ज़रूरतमन्द मरीज़ों के लिए नि:शुल्क मोतियाबिन्द ऑपरेशन शिविर होते हैं।",
+    statHi: "नेत्र चिकित्सा",
   },
   {
     name: "Mahavir Heart Hospital",
@@ -68,6 +82,9 @@ const institutes = [
     iconColor: "text-red-700",
     link: "https://mahavirarogyasansthan.com/",
     stat: "Cardiac Care",
+    nameHi: "महावीर हृदय अस्पताल",
+    descHi: "उन्नत हृदय चिकित्सा, इंटरवेंशनल कार्डियोलॉजी और ओपन-हार्ट सर्जरी इकाई।",
+    statHi: "हृदय चिकित्सा",
   },
 ];
 
@@ -80,6 +97,7 @@ const cardVariants = {
 };
 
 export default function HealthInstitutesSection() {
+  const { t } = useLang();
   return (
     <section id="health-institutes" className="relative py-16 sm:py-24 bg-white overflow-hidden">
       {/* Background */}
@@ -98,14 +116,17 @@ export default function HealthInstitutesSection() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="block w-8 h-px bg-emerald-400" />
-            <span className="text-emerald-700 text-xs font-bold uppercase tracking-[0.2em]">स्वास्थ्य संस्थान</span>
+            <span className="text-emerald-700 text-xs font-bold uppercase tracking-[0.2em]">{t("Health Institutes", "स्वास्थ्य संस्थान")}</span>
             <span className="block w-8 h-px bg-emerald-400" />
           </div>
           <h2 className="font-serif-title text-3xl sm:text-4xl md:text-5xl font-bold text-[#2a1e17]">
-            Health <span className="text-emerald-700">Institutes</span>
+            {t("Health ", "स्वास्थ्य ")}<span className="text-emerald-700">{t("Institutes", "संस्थान")}</span>
           </h2>
           <p className="mt-3 text-[#5a3a1a]/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Shree Mahavir Sthan Nayas Samiti operates major medical institutes and hospitals dedicated to affordable &amp; free healthcare for all sections of society.
+            {t(
+              "Shri Mahavir Sthan Nyas Samiti operates major medical institutes and hospitals dedicated to affordable & free healthcare for all sections of society.",
+              "श्री महावीर स्थान न्यास समिति समाज के सभी वर्गों को किफ़ायती एवं नि:शुल्क स्वास्थ्य सेवा देने वाले प्रमुख चिकित्सा संस्थान और अस्पताल संचालित करती है।"
+            )}
           </p>
           <div className="mt-5 flex items-center justify-center gap-3">
             <div className="h-px w-16 bg-gradient-to-r from-transparent to-emerald-400" />
@@ -128,7 +149,7 @@ export default function HealthInstitutesSection() {
               <div className="sm:w-2/5 aspect-[16/9] sm:aspect-auto relative bg-gradient-to-br from-rose-100 to-rose-50 overflow-hidden min-h-[200px]">
                 <img
                   src={institutes[0].image}
-                  alt={institutes[0].name}
+                  alt={t(institutes[0].name, institutes[0].nameHi)}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                 />
@@ -139,7 +160,7 @@ export default function HealthInstitutesSection() {
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/10 pointer-events-none" />
                 {/* Badge */}
                 <span className="absolute top-4 left-4 bg-rose-700 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-                  {institutes[0].stat}
+                  {t(institutes[0].stat, institutes[0].statHi)}
                 </span>
               </div>
 
@@ -147,16 +168,16 @@ export default function HealthInstitutesSection() {
               <div className="flex-1 p-6 sm:p-8 flex flex-col justify-center">
                 <div className={`h-1 w-12 rounded-full bg-gradient-to-r ${institutes[0].color} mb-4`} />
                 <h3 className="font-serif-title text-xl sm:text-2xl font-bold text-[#2a1e17] group-hover:text-rose-700 transition-colors mb-2">
-                  {institutes[0].name}
+                  {t(institutes[0].name, institutes[0].nameHi)}
                 </h3>
-                <p className="text-sm text-[#2a1e17]/75 leading-relaxed mb-5">{institutes[0].desc}</p>
+                <p className="text-sm text-[#2a1e17]/75 leading-relaxed mb-5">{t(institutes[0].desc, institutes[0].descHi)}</p>
                 <a
                   href={institutes[0].link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-700 text-white text-xs font-bold hover:bg-rose-800 transition-colors shadow w-fit"
                 >
-                  Visit Hospital <ExternalLink className="w-3.5 h-3.5" />
+                  {t("Visit Hospital", "अस्पताल की वेबसाइट देखें")} <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
@@ -177,7 +198,7 @@ export default function HealthInstitutesSection() {
                   <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-50">
                     <img
                       src={inst.image}
-                      alt={inst.name}
+                      alt={t(inst.name, inst.nameHi)}
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
@@ -189,7 +210,7 @@ export default function HealthInstitutesSection() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2a1e17]/30 to-transparent pointer-events-none" />
                     {/* Stat badge */}
                     <span className={`absolute top-2 right-2 text-[9px] font-black px-2 py-0.5 rounded-full ${inst.bg} ${inst.iconColor} border ${inst.border}`}>
-                      {inst.stat}
+                      {t(inst.stat, inst.statHi)}
                     </span>
                   </div>
 
@@ -201,17 +222,17 @@ export default function HealthInstitutesSection() {
                         <Icon className={`w-3.5 h-3.5 ${inst.iconColor}`} strokeWidth={2} />
                       </div>
                       <h3 className="font-serif-title text-sm font-bold text-[#2a1e17] group-hover:text-[#8b1e0f] transition-colors leading-snug">
-                        {inst.name}
+                        {t(inst.name, inst.nameHi)}
                       </h3>
                     </div>
-                    <p className="text-[11px] text-[#2a1e17]/70 leading-relaxed flex-1">{inst.desc}</p>
+                    <p className="text-[11px] text-[#2a1e17]/70 leading-relaxed flex-1">{t(inst.desc, inst.descHi)}</p>
                     <a
                       href={inst.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-3 pt-3 border-t border-amber-100 flex items-center gap-1 text-[11px] font-bold text-[#8b1e0f] group-hover:gap-2 transition-all"
                     >
-                      Learn more <ChevronRight className="w-3 h-3" />
+                      {t("Learn more", "और जानें")} <ChevronRight className="w-3 h-3" />
                     </a>
                   </div>
                 </motion.div>

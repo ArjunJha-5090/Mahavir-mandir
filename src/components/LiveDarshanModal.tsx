@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 import { X, MessageSquare } from "lucide-react";
 
@@ -11,25 +13,26 @@ interface LiveDarshanModalProps {
 export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalProps) {
   const [selectedCam, setSelectedCam] = useState("garbhagriha");
   const [isMuted, setIsMuted] = useState(false);
+  const { t } = useLang();
   const [messages, setMessages] = useState([
-    { name: "Ramesh Sharma (Patna)", text: "Jai Bajrangbali! Blessed morning darshan." },
-    { name: "Pooja Verma (Delhi)", text: "Jai Shree Ram! Pranam from Delhi." },
-    { name: "Amit Kumar (Mumbai)", text: "Sankat Mochan Haro Sabke Dukh." },
+    { name: "Ramesh Sharma (Patna)", nameHi: "रमेश शर्मा (पटना)", text: "Jai Bajrangbali! Blessed morning darshan.", textHi: "जय बजरंगबली! प्रातः दर्शन से धन्य हुए।" },
+    { name: "Pooja Verma (Delhi)", nameHi: "पूजा वर्मा (दिल्ली)", text: "Jai Shree Ram! Pranam from Delhi.", textHi: "जय श्री राम! दिल्ली से प्रणाम।" },
+    { name: "Amit Kumar (Mumbai)", nameHi: "अमित कुमार (मुम्बई)", text: "Sankat Mochan Haro Sabke Dukh.", textHi: "संकटमोचन हरो सबके दुःख।" },
   ]);
   const [newMessage, setNewMessage] = useState("");
 
   if (!isOpen) return null;
 
   const cameras = [
-    { id: "garbhagriha", label: "Twin Hanuman Sanctum (मुख्य गर्भगृह)" },
-    { id: "ramdarbar", label: "Ram Darbar & Sita Temple (राम दरबार)" },
-    { id: "aarti", label: "Main Courtyard & Aarti Platform" },
+    { id: "garbhagriha", label: t("Twin Hanuman Sanctum (मुख्य गर्भगृह)", "युगल हनुमान — मुख्य गर्भगृह") },
+    { id: "ramdarbar", label: t("Ram Darbar & Sita Temple (राम दरबार)", "राम दरबार एवं सीता मन्दिर") },
+    { id: "aarti", label: t("Main Courtyard & Aarti Platform", "मुख्य प्रांगण एवं आरती मंच") },
   ];
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newMessage.trim()) return;
-    setMessages([...messages, { name: "Devotee (You)", text: newMessage }]);
+    setMessages([...messages, { name: "Devotee (You)", nameHi: "भक्त (आप)", text: newMessage, textHi: newMessage }]);
     setNewMessage("");
   };
 
@@ -43,16 +46,17 @@ export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalPr
             <span className="inline-flex rounded-full h-2.5 w-2.5 bg-red-500 shrink-0"></span>
             <div>
               <h3 className="font-serif text-lg sm:text-xl font-bold text-amber-200">
-                24x7 HD Live Darshan • Mahavir Mandir Patna
+                {t("24x7 HD Live Darshan • Mahavir Mandir Patna", "24x7 एचडी लाइव दर्शन • महावीर मन्दिर पटना")}
               </h3>
               <p className="text-xs text-white/70">
-                Live Garbhagriha Feed • Morning Aarti & Evening Sandhya Aarti Stream
+                {t("Live Garbhagriha Feed • Morning Aarti & Evening Sandhya Aarti Stream", "गर्भगृह का सीधा प्रसारण • मंगला आरती एवं सन्ध्या आरती")}
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
+            aria-label={t("Close", "बन्द करें")}
             className="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-colors"
           >
             <X className="w-5 h-5" />
@@ -83,7 +87,7 @@ export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalPr
           <div className="lg:col-span-8 bg-black rounded-2xl relative overflow-hidden aspect-video border border-white/10 flex items-center justify-center shadow-2xl">
             <iframe
               src="https://www.youtube.com/embed/WV6IVzFiWK8?autoplay=1&rel=0&modestbranding=1"
-              title="Mahavir Mandir Patna Live Darshan Stream"
+              title={t("Mahavir Mandir Patna Live Darshan Stream", "महावीर मन्दिर पटना लाइव दर्शन")}
               className="w-full h-full border-0 rounded-2xl"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
@@ -95,16 +99,16 @@ export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalPr
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2 text-xs font-bold text-amber-300">
                 <span className="flex items-center gap-1">
-                  <MessageSquare className="w-3.5 h-3.5" /> Devotee Prayer Wall
+                  <MessageSquare className="w-3.5 h-3.5" /> {t("Devotee Prayer Wall", "भक्तों की प्रार्थनाएँ")}
                 </span>
-                <span className="text-[10px] text-white/60">Live Updates</span>
+                <span className="text-[10px] text-white/60">{t("Live Updates", "लाइव")}</span>
               </div>
 
               <div className="space-y-2 overflow-y-auto max-h-[180px] lg:max-h-[220px] pr-1">
                 {messages.map((msg, i) => (
                   <div key={i} className="bg-white/5 p-2 rounded-xl text-xs">
-                    <span className="font-bold text-saffron-400 block text-[11px]">{msg.name}</span>
-                    <span className="text-white/90">{msg.text}</span>
+                    <span className="font-bold text-saffron-400 block text-[11px]">{t(msg.name, msg.nameHi)}</span>
+                    <span className="text-white/90">{t(msg.text, msg.textHi)}</span>
                   </div>
                 ))}
               </div>
@@ -114,7 +118,7 @@ export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalPr
             <form onSubmit={handleSendMessage} className="mt-2 flex gap-1.5">
               <input
                 type="text"
-                placeholder="Write Jai Bajrangbali..."
+                placeholder={t("Write Jai Bajrangbali...", "जय बजरंगबली लिखें...")}
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 className="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 text-xs text-white placeholder-white/50 focus:outline-none focus:ring-1 focus:ring-saffron-500"
@@ -123,7 +127,7 @@ export default function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalPr
                 type="submit"
                 className="px-3 py-1.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-white font-bold text-xs shrink-0"
               >
-                Send
+                {t("Send", "भेजें")}
               </button>
             </form>
           </div>

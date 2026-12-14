@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -31,6 +33,7 @@ export default function ContactPage() {
   const [isDonateOpen, setIsDonateOpen] = useState(false);
   const [isLiveOpen, setIsLiveOpen] = useState(false);
   const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(false);
+  const { t } = useLang();
 
   return (
     <main className="min-h-screen bg-[#faf7f2] text-[#2a1e17] relative">
@@ -51,13 +54,16 @@ export default function ContactPage() {
       <section className="bg-gradient-to-br from-[#5c1208] via-[#75190b] to-[#3d0903] text-white py-12 sm:py-16 px-4 border-b-4 border-[#d4af37]">
         <div className="max-w-5xl mx-auto text-center space-y-3">
           <span className="text-xs font-bold text-amber-300 uppercase tracking-widest block">
-            Shree Mahavir Sthan Nayas Samiti, Patna
+            {t("Shri Mahavir Sthan Nyas Samiti, Patna", "श्री महावीर स्थान न्यास समिति, पटना")}
           </span>
           <h1 className="font-serif-title text-3xl sm:text-5xl font-extrabold text-white">
-            Connect With Us
+            {t("Connect With Us", "हमसे जुड़ें")}
           </h1>
           <p className="text-sm sm:text-base text-amber-100/90 max-w-2xl mx-auto font-normal">
-            Official Contact Information, Office Timings, Transportation Routes, and Parking Guidance for Mahavir Mandir Patna.
+            {t(
+              "Official Contact Information, Office Timings, Transportation Routes, and Parking Guidance for Mahavir Mandir Patna.",
+              "महावीर मन्दिर पटना की आधिकारिक सम्पर्क जानकारी, कार्यालय समय, पहुँचने के मार्ग और पार्किंग की जानकारी।"
+            )}
           </p>
         </div>
       </section>
@@ -73,15 +79,15 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="font-serif-title font-bold text-lg text-[#2a1e17]">
-                Office Address
+                {t("Office Address", "कार्यालय का पता")}
               </h3>
               <p className="text-xs text-[#8b1e0f] font-semibold">
-                Shri Mahavir Sthan Nyas Samiti
+                {t("Shri Mahavir Sthan Nyas Samiti", "श्री महावीर स्थान न्यास समिति")}
               </p>
             </div>
             <p className="text-xs text-[#2a1e17]/80 leading-relaxed font-medium">
-              Near Patna Junction Railway Station, Patna<br />
-              Bihar - 800001
+              {t("Near Patna Junction Railway Station, Patna", "पटना जंक्शन रेलवे स्टेशन के पास, पटना")}<br />
+              {t("Bihar - 800001", "बिहार - 800001")}
             </p>
           </div>
 
@@ -92,21 +98,21 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="font-serif-title font-bold text-lg text-[#2a1e17]">
-                Operating Hours
+                {t("Operating Hours", "खुलने का समय")}
               </h3>
               <p className="text-xs text-[#8b1e0f] font-semibold">
-                Temple & Office Schedule
+                {t("Temple & Office Schedule", "मन्दिर एवं कार्यालय समय")}
               </p>
             </div>
             <div className="text-xs text-[#2a1e17]/80 leading-relaxed space-y-1 font-medium">
               <p>
-                <strong className="text-[#2a1e17]">Office Timing:</strong> 10 AM to 8 PM (All Days)
+                <strong className="text-[#2a1e17]">{t("Office Timing:", "कार्यालय समय:")}</strong> {t("10 AM to 8 PM (All Days)", "प्रातः 10 बजे से रात्रि 8 बजे तक (सभी दिन)")}
               </p>
               <p>
-                <strong className="text-[#2a1e17]">Temple Timings:</strong> 5 AM to 10 PM
+                <strong className="text-[#2a1e17]">{t("Temple Timings:", "मन्दिर समय:")}</strong> {t("5 AM to 10:30 PM", "प्रातः 5 बजे से रात्रि 10:30 बजे तक")}
               </p>
               <p className="text-[11px] text-[#8b1e0f] font-semibold">
-                (Monday & Tuesday: 5 AM to 11:30 PM)
+                {t("(Monday & Tuesday: 5 AM to 11:30 PM)", "(सोमवार एवं मंगलवार: प्रातः 5 बजे से रात्रि 11:30 बजे तक)")}
               </p>
             </div>
           </div>
@@ -118,16 +124,16 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="font-serif-title font-bold text-lg text-[#2a1e17]">
-                Direct Contact
+                {t("Direct Contact", "सीधा सम्पर्क")}
               </h3>
               <p className="text-xs text-[#8b1e0f] font-semibold">
-                Helpline & Mail
+                {t("Helpline & Mail", "हेल्पलाइन एवं ईमेल")}
               </p>
             </div>
             <ul className="text-xs text-[#2a1e17]/90 space-y-2 font-medium">
               <li className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>Official Website: </span>
+                <span>{t("Official Website:", "आधिकारिक वेबसाइट:")} </span>
                 <a
                   href="https://mahavirmandirpatna.org"
                   target="_blank"
@@ -139,7 +145,7 @@ export default function ContactPage() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>Email: </span>
+                <span>{t("Email:", "ईमेल:")} </span>
                 <a
                   href="mailto:mahavirmandir@gmail.com"
                   className="text-[#8b1e0f] font-bold hover:underline"
@@ -149,7 +155,7 @@ export default function ContactPage() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>Helpline: </span>
+                <span>{t("Helpline:", "हेल्पलाइन:")} </span>
                 <a
                   href="tel:06122223789"
                   className="text-[#8b1e0f] font-bold hover:underline font-mono"
@@ -165,10 +171,13 @@ export default function ContactPage() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-amber-900/15 shadow-sm space-y-6">
           <div className="border-b border-amber-900/10 pb-4">
             <h2 className="font-serif-title text-2xl sm:text-3xl font-bold text-[#2a1e17]">
-              How to Reach the Temple
+              {t("How to Reach the Temple", "मन्दिर कैसे पहुँचें")}
             </h2>
             <p className="text-xs sm:text-sm text-[#2a1e17]/80 mt-1 font-medium">
-              Mahavir Mandir is located directly near Patna Junction Railway Station in the heart of Patna city, making it easily accessible via all modes of transport.
+              {t(
+                "Mahavir Mandir is located directly near Patna Junction Railway Station in the heart of Patna city, making it easily accessible via all modes of transport.",
+                "महावीर मन्दिर पटना शहर के बीचों-बीच पटना जंक्शन रेलवे स्टेशन के ठीक पास स्थित है, इसलिए यहाँ सभी साधनों से आसानी से पहुँचा जा सकता है।"
+              )}
             </p>
           </div>
 
@@ -178,11 +187,14 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5">
                 <Train className="w-5 h-5 text-[#8b1e0f]" />
                 <h3 className="font-serif-title font-bold text-base text-[#2a1e17]">
-                  By Train
+                  {t("By Train", "रेल द्वारा")}
                 </h3>
               </div>
               <p className="text-xs text-[#2a1e17]/85 leading-relaxed font-medium">
-                Patna Junction (PNBE), situated right outside the main North exit — approximately 200m or under a 2-minute walk directly to the temple complex.
+                {t(
+                  "Patna Junction (PNBE), situated right outside the main North exit — approximately 200m or under a 2-minute walk directly to the temple complex.",
+                  "पटना जंक्शन (PNBE) के मुख्य उत्तरी निकास के ठीक बाहर — मन्दिर परिसर लगभग 200 मीटर, यानी 2 मिनट से कम की पैदल दूरी पर है।"
+                )}
               </p>
             </div>
 
@@ -191,11 +203,14 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5">
                 <Plane className="w-5 h-5 text-[#8b1e0f]" />
                 <h3 className="font-serif-title font-bold text-base text-[#2a1e17]">
-                  By Air
+                  {t("By Air", "हवाई मार्ग द्वारा")}
                 </h3>
               </div>
               <p className="text-xs text-[#2a1e17]/85 leading-relaxed font-medium">
-                Jay Prakash Narayan International Airport (PAT) is approximately 6km away, reachable in 15–20 minutes by taxi, auto-rickshaw, or rideshare app.
+                {t(
+                  "Jay Prakash Narayan International Airport (PAT) is approximately 6km away, reachable in 15–20 minutes by taxi, auto-rickshaw, or rideshare app.",
+                  "जयप्रकाश नारायण अन्तरराष्ट्रीय हवाई अड्डा (PAT) लगभग 6 किमी दूर है; टैक्सी, ऑटो-रिक्शा या कैब से 15–20 मिनट में पहुँचा जा सकता है।"
+                )}
               </p>
             </div>
 
@@ -204,11 +219,14 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5">
                 <Bus className="w-5 h-5 text-[#8b1e0f]" />
                 <h3 className="font-serif-title font-bold text-base text-[#2a1e17]">
-                  By Bus
+                  {t("By Bus", "बस द्वारा")}
                 </h3>
               </div>
               <p className="text-xs text-[#2a1e17]/85 leading-relaxed font-medium">
-                Gandhi Maidan Bus Stand / Mithapur Terminal, located ~2-3km away, taking 10-15 minutes by city bus, auto, or e-rickshaw.
+                {t(
+                  "Gandhi Maidan Bus Stand / Mithapur Terminal, located ~2-3km away, taking 10-15 minutes by city bus, auto, or e-rickshaw.",
+                  "गांधी मैदान बस स्टैंड / मीठापुर टर्मिनल लगभग 2-3 किमी दूर है; सिटी बस, ऑटो या ई-रिक्शा से 10-15 मिनट लगते हैं।"
+                )}
               </p>
             </div>
 
@@ -217,11 +235,14 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5">
                 <Car className="w-5 h-5 text-[#8b1e0f]" />
                 <h3 className="font-serif-title font-bold text-base text-[#2a1e17]">
-                  By Road
+                  {t("By Road", "सड़क मार्ग द्वारा")}
                 </h3>
               </div>
               <p className="text-xs text-[#2a1e17]/85 leading-relaxed font-medium">
-                Accessible via Fraser Road Area at the Patna Junction intersection. Rideshares or nearby designated parking structures are recommended due to heavy junction traffic.
+                {t(
+                  "Accessible via Fraser Road Area at the Patna Junction intersection. Rideshares or nearby designated parking structures are recommended due to heavy junction traffic.",
+                  "पटना जंक्शन चौराहे पर फ़्रेज़र रोड क्षेत्र से पहुँचा जा सकता है। जंक्शन पर भारी यातायात के कारण कैब या पास की निर्धारित पार्किंग का उपयोग करें।"
+                )}
               </p>
             </div>
           </div>
@@ -234,7 +255,7 @@ export default function ContactPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#8b1e0f] hover:bg-[#73180c] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors"
             >
-              <span>View Temple Location on Google Maps</span>
+              <span>{t("View Temple Location on Google Maps", "गूगल मैप्स पर मन्दिर का स्थान देखें")}</span>
               <ExternalLink className="w-4 h-4 text-amber-300" />
             </a>
           </div>
@@ -245,21 +266,21 @@ export default function ContactPage() {
           <div className="flex items-center gap-3 border-b border-amber-900/10 pb-3">
             <Car className="w-6 h-6 text-[#8b1e0f]" />
             <h2 className="font-serif-title text-2xl font-bold text-[#2a1e17]">
-              Parking Facilities
+              {t("Parking Facilities", "पार्किंग सुविधाएँ")}
             </h2>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-[#2a1e17]">
             <li className="p-4 bg-[#faf7f2] rounded-xl border border-amber-900/10 flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#8b1e0f] shrink-0 mt-0.5" />
-              <span>Patna Junction Station Parking (directly across from the temple)</span>
+              <span>{t("Patna Junction Station Parking (directly across from the temple)", "पटना जंक्शन स्टेशन पार्किंग (मन्दिर के ठीक सामने)")}</span>
             </li>
             <li className="p-4 bg-[#faf7f2] rounded-xl border border-amber-900/10 flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#8b1e0f] shrink-0 mt-0.5" />
-              <span>PMC Multilevel Parking (near Budh Smriti Park/Fraser Road)</span>
+              <span>{t("PMC Multilevel Parking (near Budh Smriti Park/Fraser Road)", "नगर निगम बहुमंज़िला पार्किंग (बुद्ध स्मृति पार्क/फ़्रेज़र रोड के पास)")}</span>
             </li>
             <li className="p-4 bg-[#faf7f2] rounded-xl border border-amber-900/10 flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#8b1e0f] shrink-0 mt-0.5" />
-              <span>Maharaja Kameshwar Complex Parking (opposite Budh Smriti Park)</span>
+              <span>{t("Maharaja Kameshwar Complex Parking (opposite Budh Smriti Park)", "महाराजा कामेश्वर कॉम्प्लेक्स पार्किंग (बुद्ध स्मृति पार्क के सामने)")}</span>
             </li>
           </ul>
         </div>
@@ -268,10 +289,13 @@ export default function ContactPage() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-amber-900/15 shadow-sm space-y-6">
           <div className="border-b border-amber-900/10 pb-3">
             <h2 className="font-serif-title text-2xl font-bold text-[#2a1e17]">
-              Follow Our Official Handles
+              {t("Follow Our Official Handles", "हमारे आधिकारिक सोशल मीडिया से जुड़ें")}
             </h2>
             <p className="text-xs text-[#2a1e17]/80 mt-1 font-medium">
-              Stay connected with verified daily darshan feeds, festival schedules, and official releases.
+              {t(
+                "Stay connected with verified daily darshan feeds, festival schedules, and official releases.",
+                "दैनिक दर्शन, त्योहारों के कार्यक्रम और आधिकारिक सूचनाओं के लिए जुड़े रहें।"
+              )}
             </p>
           </div>
 
@@ -284,7 +308,7 @@ export default function ContactPage() {
             >
               <Facebook className="w-5 h-5 text-[#8b1e0f] group-hover:scale-110 transition-transform shrink-0" />
               <div>
-                <span className="block text-[11px] text-[#8b1e0f]">Facebook</span>
+                <span className="block text-[11px] text-[#8b1e0f]">{t("Facebook", "फ़ेसबुक")}</span>
                 <span className="font-mono text-[11px] text-[#2a1e17]">facebook.com/PatnaMahavirMandir</span>
               </div>
             </a>
@@ -297,7 +321,7 @@ export default function ContactPage() {
             >
               <Instagram className="w-5 h-5 text-[#8b1e0f] group-hover:scale-110 transition-transform shrink-0" />
               <div>
-                <span className="block text-[11px] text-[#8b1e0f]">Instagram</span>
+                <span className="block text-[11px] text-[#8b1e0f]">{t("Instagram", "इंस्टाग्राम")}</span>
                 <span className="font-mono text-[11px] text-[#2a1e17]">instagram.com/mahavirmandirpatna</span>
               </div>
             </a>
@@ -310,7 +334,7 @@ export default function ContactPage() {
             >
               <Youtube className="w-5 h-5 text-[#8b1e0f] group-hover:scale-110 transition-transform shrink-0" />
               <div>
-                <span className="block text-[11px] text-[#8b1e0f]">YouTube</span>
+                <span className="block text-[11px] text-[#8b1e0f]">{t("YouTube", "यूट्यूब")}</span>
                 <span className="font-mono text-[11px] text-[#2a1e17]">youtube.com/@mahavirmandirpatna</span>
               </div>
             </a>
@@ -323,7 +347,7 @@ export default function ContactPage() {
             >
               <Twitter className="w-5 h-5 text-[#8b1e0f] group-hover:scale-110 transition-transform shrink-0" />
               <div>
-                <span className="block text-[11px] text-[#8b1e0f]">Twitter / X</span>
+                <span className="block text-[11px] text-[#8b1e0f]">{t("Twitter / X", "ट्विटर / X")}</span>
                 <span className="font-mono text-[11px] text-[#2a1e17]">x.com/mahavirsthan</span>
               </div>
             </a>
