@@ -363,7 +363,7 @@ export default function RitualsPageContent() {
                     {/* Price & Action Button Container */}
                     <div className="pt-4 border-t border-amber-900/10 flex items-center justify-between gap-3">
                       <div>
-                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">{t("Dakshina", "दक्षिणा")}</span>
+                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">{t("Dakshina", "दर")}</span>
                         <span className="font-serif-title text-xl font-extrabold text-[#8b1e0f]">
                           {formatPrice(ritual.price)}
                         </span>
@@ -467,7 +467,7 @@ export default function RitualsPageContent() {
                     </p>
                   )}
                   <div className="pt-2 flex items-center justify-between text-xs font-bold text-[#8b1e0f]">
-                    <span>{t("Dakshina / Amount:", "दक्षिणा / राशि:")}</span>
+                    <span>{t("Dakshina / Amount:", "दर:")}</span>
                     <span className="text-lg font-serif-title font-extrabold">
                       {formatPrice(selectedRitualForBooking.price)}
                     </span>

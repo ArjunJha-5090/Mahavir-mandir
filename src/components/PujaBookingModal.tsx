@@ -164,7 +164,7 @@ export default function PujaBookingModal({ isOpen, onClose }: PujaBookingModalPr
 
             {/* Summary */}
             <div className="bg-amber-50 p-3 rounded-xl flex items-center justify-between text-xs font-bold text-espresso-900 border border-amber-200">
-              <span>{t("Dakshina Amount:", "दक्षिणा राशि:")}</span>
+              <span>{t("Dakshina Amount:", "दर:")}</span>
               <span className="text-saffron-800 text-lg font-serif font-extrabold">₹{selectedPuja.price}</span>
             </div>
 
