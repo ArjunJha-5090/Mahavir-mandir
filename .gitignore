@@ -18,3 +18,5 @@ out/
 
 # Windows
 Thumbs.db
+# TypeScript build cache
+*.tsbuildinfo
